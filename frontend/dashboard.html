@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Dashboard | Professional Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/openseadragon/3.1.0/openseadragon.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        :root {
+            --primary: #3a86ff;
+            --primary-dark: #2667cc;
+            --secondary: #8338ec;
+            --success: #38b000;
+            --danger: #ff006e;
+            --warning: #ffbe0b;
+            --info: #00bbf9;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --gray-lighter: #f3f4f6;
+            --border-radius: 16px;
+            --box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --box-shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+        
+        /* App Container */
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Header */
+        .app-header {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 32px 40px;
+            margin-bottom: 32px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .brand-logo {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(58, 134, 255, 0.3);
+        }
+        
+        .brand-text h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        
+        .brand-text p {
+            color: var(--gray);
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .user-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+        
+        .user-info p {
+            color: var(--gray);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .user-balance {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 24px 32px;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 280px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(58, 134, 255, 0.3);
+        }
+        
+        .balance-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .balance-amount {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .icon-primary { background: linear-gradient(135deg, var(--primary), var(--info)); }
+        .icon-success { background: linear-gradient(135deg, var(--success), #2ecc71); }
+        .icon-warning { background: linear-gradient(135deg, var(--warning), #ff9a3c); }
+        .icon-info { background: linear-gradient(135deg, var(--secondary), #9d4edd); }
+        
+        .stat-content {
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 15px;
+            font-weight: 600;
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 32px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--box-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+        
+        .sidebar-title {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--gray-lighter);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+        
+        .sidebar-title i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: var(--transition);
+            background: white;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(58, 134, 255, 0.1);
+        }
+        
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%236c757d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px;
+            padding-right: 52px;
+            cursor: pointer;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+        }
+        
+        .btn-block {
+            width: 100%;
+            margin-bottom: 16px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 20px rgba(58, 134, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(58, 134, 255, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #2ecc71);
+            color: white;
+            box-shadow: 0 8px 20px rgba(56, 176, 0, 0.3);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #ff9a3c);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 190, 11, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #ff4d8d);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 0, 110, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gray-light);
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Mode Selector */
+        .mode-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .mode-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--gray-lighter);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .mode-option:hover {
+            background: var(--gray-light);
+        }
+        
+        .mode-option.selected {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(58, 134, 255, 0.1);
+        }
+        
+        .mode-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--gray);
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .mode-option.selected .mode-radio {
+            border-color: var(--primary);
+        }
+        
+        .mode-option.selected .mode-radio::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .mode-label {
+            font-size: 15px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .mode-info {
+            background: rgba(0, 187, 249, 0.05);
+            border: 1px solid rgba(0, 187, 249, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+        
+        .mode-info i {
+            color: var(--info);
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        /* Recent Properties */
+        .recent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .recent-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .recent-item:hover {
+            transform: translateX(8px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .recent-type {
+            width: 6px;
+            height: 40px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        
+        .recent-rent { background: var(--warning); }
+        .recent-sell { background: var(--danger); }
+        .recent-farm { background: var(--success); }
+        
+        .recent-content {
+            flex: 1;
+        }
+        
+        .recent-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+        
+        .recent-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 4px;
+        }
+        
+        .recent-time {
+            font-size: 12px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Map Container */
+        .map-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 32px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        
+        .map-title {
+            font-size: 28px;
+            color: var(--dark);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .map-subtitle {
+            color: var(--gray);
+            font-size: 15px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--gray-lighter);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        #openseadragon-viewer {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Marker Container */
+        .marker-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        /* Property Markers */
+        .property-marker {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: var(--transition);
+            z-index: 5;
+            pointer-events: auto;
+        }
+        
+        .property-marker:hover {
+            transform: translate(-50%, -50%) scale(1.4);
+            z-index: 10;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .marker-rent { background: var(--warning); }
+        .marker-sell { background: var(--danger); }
+        .marker-farm { background: var(--success); }
+        
+        .marker-tooltip {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            font-size: 14px;
+            white-space: nowrap;
+            display: none;
+            z-index: 20;
+            border: 1px solid var(--gray-light);
+            font-weight: 700;
+            pointer-events: none;
+            animation: tooltipFade 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes tooltipFade {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        
+        .property-marker:hover .marker-tooltip {
+            display: block;
+        }
+        
+        /* Coordinates Display */
+        .coordinates-display {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            z-index: 15;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Properties Grid */
+        .properties-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .properties-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            color: var(--dark);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .view-controls {
+            display: flex;
+            gap: 16px;
+        }
+        
+        /* Properties Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 24px;
+        }
+        
+        /* Property Card */
+        .property-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+            position: relative;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-hover);
+            border-color: var(--primary);
+        }
+        
+        .property-header {
+            padding: 28px 28px 0;
+        }
+        
+        .property-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .type-rent {
+            background: rgba(255, 190, 11, 0.1);
+            color: var(--warning);
+            border: 2px solid rgba(255, 190, 11, 0.2);
+        }
+        
+        .type-sell {
+            background: rgba(255, 0, 110, 0.1);
+            color: var(--danger);
+            border: 2px solid rgba(255, 0, 110, 0.2);
+        }
+        
+        .type-farm {
+            background: rgba(56, 176, 0, 0.1);
+            color: var(--success);
+            border: 2px solid rgba(56, 176, 0, 0.2);
+        }
+        
+        .property-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        
+        .property-price {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--success);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        
+        .property-details {
+            padding: 0 28px;
+            margin-bottom: 24px;
+        }
+        
+        .property-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 20px 12px;
+            background: var(--gray-lighter);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        
+        .feature:hover {
+            background: var(--gray-light);
+            transform: translateY(-4px);
+        }
+        
+        .feature-number {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+        
+        .feature-label {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        
+        .property-description {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            display: -webkit-box;
+           
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-weight: 500;
+        }
+        
+        .property-footer {
+            padding: 24px 28px;
+            border-top: 2px solid var(--gray-lighter);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .property-owner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .owner-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .owner-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+        
+        .owner-info p {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .property-time {
+            font-size: 13px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .property-actions {
+            display: flex;
+            gap: 16px;
+            padding: 0 28px 28px;
+        }
+        
+        .btn-sm {
+            padding: 12px 20px;
+            font-size: 14px;
+        }
+        
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.2;
+            color: var(--gray);
+        }
+        
+        .empty-state h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .empty-state p {
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+        
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--box-shadow);
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 32px 40px 24px;
+            border-bottom: 2px solid var(--gray-lighter);
+        }
+        
+        .modal-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--gray);
+            cursor: pointer;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .close-btn:hover {
+            background: var(--gray-lighter);
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 32px 40px;
+        }
+        
+        .modal-footer {
+            padding: 24px 40px 32px;
+            border-top: 2px solid var(--gray-lighter);
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+        }
+        
+        /* Alerts */
+        .alert {
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+            font-weight: 600;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .alert-success {
+            background: rgba(56, 176, 0, 0.1);
+            border-color: rgba(56, 176, 0, 0.2);
+            color: var(--success);
+        }
+        
+        .alert-error {
+            background: rgba(255, 0, 110, 0.1);
+            border-color: rgba(255, 0, 110, 0.2);
+            color: var(--danger);
+        }
+        
+        .alert-warning {
+            background: rgba(255, 190, 11, 0.1);
+            border-color: rgba(255, 190, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .alert-info {
+            background: rgba(0, 187, 249, 0.1);
+            border-color: rgba(0, 187, 249, 0.2);
+            color: var(--info);
+        }
+        
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(58, 134, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .app-container {
+                padding: 20px;
+            }
+            
+            .main-content {
+                grid-template-columns: 340px 1fr;
+            }
+            
+            .properties-grid {
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .properties-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .app-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 28px;
+                gap: 24px;
+            }
+            
+            .user-profile {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-balance {
+                width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-wrapper {
+                height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                padding: 16px;
+            }
+            
+            .map-container,
+            .properties-container {
+                padding: 24px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .modal-body,
+            .modal-header,
+            .modal-footer {
+                padding: 24px;
+            }
+            
+            .view-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-lighter);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-light);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Real Estate Dashboard</h1>
+                    <p>Interactive Property Management Platform</p>
+                </div>
+            </div>
+            
+            <div class="user-profile">
+                <img id="user-avatar" class="user-avatar" alt="User Avatar">
+                <div class="user-info">
+                    <h3 id="user-name">Loading...</h3>
+                    <p id="user-email">Loading...</p>
+                    <div id="status-badge" class="status-badge">
+                        <i class="fas fa-clock"></i>
+                        <span id="status-text">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="user-balance">
+                <div class="balance-label">Available Balance</div>
+                <div class="balance-amount">$<span id="user-balance">0.00</span></div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-primary">
+                    <i class="fas fa-map"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="active-blocks">0</div>
+                    <div class="stat-label">Active Blocks</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-success">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="total-properties">0</div>
+                    <div class="stat-label">Total Properties</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-warning">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="total-value">$0</div>
+                    <div class="stat-label">Total Value</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-info">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="total-views">0</div>
+                    <div class="stat-label">Total Views</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Block Selection -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        Select City Block
+                    </h3>
+                    <div class="form-group">
+                        <select id="blockSelect" class="form-control form-select">
+                            <option value="">Choose a Block</option>
+                            <option value="block1">Block 1 - Downtown Area</option>
+                            <option value="block2">Block 2 - Residential Zone</option>
+                            <option value="block3">Block 3 - Commercial District</option>
+                            <option value="block4">Block 4 - Industrial Area</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Property Filters -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-filter"></i>
+                        Property Filters
+                    </h3>
+                    <div class="form-group">
+                        <select id="typeFilter" class="form-control form-select">
+                            <option value="">All Property Types</option>
+                            <option value="rent">For Rent</option>
+                            <option value="sell">For Sale</option>
+                            <option value="farm">Farms & Land</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="applyFilters()">
+                        <i class="fas fa-search"></i>
+                        Search Properties
+                    </button>
+                    <button class="btn btn-outline btn-block" onclick="clearFilters()">
+                        <i class="fas fa-times"></i>
+                        Clear Filters
+                    </button>
+                </div>
+                
+                <!-- Map Interaction Mode -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-cog"></i>
+                        Map Interaction Mode
+                    </h3>
+                    <div class="mode-selector">
+                        <div class="mode-option selected" data-mode="view" onclick="setMode('view')">
+                            <div class="mode-radio"></div>
+                            <div>
+                                <div class="mode-label">View Mode</div>
+                                <div style="font-size: 12px; color: var(--gray); margin-top: 4px;">Click markers to view details</div>
+                            </div>
+                        </div>
+                        <div class="mode-option" data-mode="add" onclick="setMode('add')">
+                            <div class="mode-radio"></div>
+                            <div>
+                                <div class="mode-label">Add Property Mode</div>
+                                <div style="font-size: 12px; color: var(--gray); margin-top: 4px;">Click map to add property ($5.00 fee)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Properties -->
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-clock"></i>
+                        Recent Listings
+                    </h3>
+                    <div class="recent-list" id="recentList">
+                        <div class="empty-state">
+                            <i class="fas fa-home"></i>
+                            <h3>No Recent Listings</h3>
+                            <p>Properties will appear here after being posted</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <!-- Map Section -->
+                <section class="map-container">
+                    <div class="map-header">
+                        <div>
+                            <h2 class="map-title" id="map-title">Select a City Block to Begin</h2>
+                            <div class="map-subtitle" id="map-subtitle">
+                                <span id="click-info">Select a block from dropdown to view map</span>
+                                <span style="margin-left: 12px; color: var(--primary); font-weight: 600;">• Listing Fee: $5.00</span>
+                            </div>
+                        </div>
+                        <div class="view-controls">
+                            <button class="btn btn-outline" onclick="refreshProperties()">
+                                <i class="fas fa-sync-alt"></i>
+                                Refresh
+                            </button>
+                            <button class="btn btn-primary" onclick="showAddPropertyModal()">
+                                <i class="fas fa-plus"></i>
+                                Add Property
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="map-wrapper">
+                        <div class="coordinates-display" id="coordinatesDisplay">
+                            <i class="fas fa-crosshairs"></i> Coordinates: None
+                        </div>
+                        <!-- OpenSeadragon Viewer -->
+                        <div id="openseadragon-viewer"></div>
+                        <!-- Marker Overlay Container -->
+                        <div id="marker-container" class="marker-container"></div>
+                    </div>
+                </section>
+                
+                <!-- Properties Grid -->
+                <section class="properties-container">
+                    <div class="properties-header">
+                        <h2 class="section-title" id="properties-title">All Properties</h2>
+                        <div class="view-controls">
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-outline" onclick="toggleView()" id="toggleViewBtn">
+                                    <i class="fas fa-th-large"></i>
+                                    <span>Grid View</span>
+                                </button>
+                                <select id="sortFilter" class="form-control form-select" style="width: auto;" onchange="sortProperties()">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="price_high">Price: High to Low</option>
+                                    <option value="price_low">Price: Low to High</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="properties-grid" id="propertiesGrid">
+                        <div class="empty-state">
+                            <i class="fas fa-home"></i>
+                            <h3>No Properties Found</h3>
+                            <p>Select a block and add properties by clicking on the map or using the Add Property button</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div id="loadingState" style="display: none; text-align: center; padding: 40px;">
+                        <div class="loading" style="margin: 0 auto 20px;"></div>
+                        <div style="color: var(--gray); font-weight: 600;">Loading properties...</div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    
+    <!-- Add/Edit Property Modal -->
+    <div id="propertyModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-plus-circle"></i>
+                    <span id="modal-title-text">Add New Property</span>
+                </h2>
+                <button class="close-btn" onclick="closePropertyModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div id="propertyAlert" style="display: none;"></div>
+                
+                <form id="propertyForm">
+                    <input type="hidden" id="propertyId">
+                    <input type="hidden" id="propertyX">
+                    <input type="hidden" id="propertyY">
+                    <input type="hidden" id="propertyBlock">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Property Type *</label>
+                        <select id="propertyType" class="form-control form-select" required>
+                            <option value="">Select Property Type</option>
+                            <option value="rent">For Rent (Yellow Marker)</option>
+                            <option value="sell">For Sale (Red Marker)</option>
+                            <option value="farm">Farm/Land (Green Marker)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Price ($) *</label>
+                        <div style="position: relative;">
+                            <span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gray); font-weight: 600;">$</span>
+                            <input type="number" id="propertyPrice" class="form-control" 
+                                   placeholder="0.00" step="0.01" min="0" required
+                                   style="padding-left: 36px;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Measures *</label>
+                        <input type="text" id="propertyMeasures" class="form-control" 
+                               placeholder="e.g., 1000 sq ft, 5 acres" required>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                        <div class="form-group">
+                            <label class="form-label">Bedrooms</label>
+                            <input type="number" id="propertyBedrooms" class="form-control" 
+                                   placeholder="0" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bathrooms</label>
+                            <input type="number" id="propertyBathrooms" class="form-control" 
+                                   placeholder="0" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kitchens</label>
+                            <input type="number" id="propertyKitchens" class="form-control" 
+                                   placeholder="0" min="0" value="0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea id="propertyDescription" class="form-control" 
+                                  placeholder="Describe the property features, location, amenities..." 
+                                  rows="4" style="resize: vertical;"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-video"></i>
+                            Property Video (Optional)
+                        </label>
+                        <input type="file" id="propertyVideo" class="form-control" accept="video/*">
+                        <div style="font-size: 13px; color: var(--gray); margin-top: 8px; font-weight: 500;">
+                            Maximum file size: 50MB • Supported formats: MP4, AVI, MOV
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>Listing Fee: $5.00</strong><br>
+                            This amount will be deducted from your balance when you submit the property listing.
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closePropertyModal()">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-success" onclick="submitPropertyForm()" id="submitPropertyBtn">
+                    <i class="fas fa-check"></i>
+                    <span>Save Property</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Property Details Modal -->
+    <div id="propertyDetailsModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-info-circle"></i>
+                    Property Details
+                </h2>
+                <button class="close-btn" onclick="closePropertyDetailsModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="propertyDetailsContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Purchase/Rent Request Modal -->
+    <div id="purchaseModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-handshake"></i>
+                    Request Property
+                </h2>
+                <button class="close-btn" onclick="closePurchaseModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="purchaseContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- My Properties Modal -->
+    <div id="myPropertiesModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-list"></i>
+                    My Properties
+                </h2>
+                <button class="close-btn" onclick="closeMyPropertiesModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="myPropertiesContent">
+                <div style="text-align: center; padding: 40px;">
+                    <div class="loading"></div>
+                    <div style="color: var(--gray); margin-top: 16px; font-weight: 600;">Loading your properties...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Purchase Requests Modal -->
+    <div id="purchaseRequestsModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-history"></i>
+                    My Purchase Requests
+                </h2>
+                <button class="close-btn" onclick="closePurchaseRequestsModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="purchaseRequestsContent">
+                <div style="text-align: center; padding: 40px;">
+                    <div class="loading"></div>
+                    <div style="color: var(--gray); margin-top: 16px; font-weight: 600;">Loading your requests...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/openseadragon/3.1.0/openseadragon.min.js"></script>
+    <script>
+        // const API_BASE = 'http://localhost:3000';
+        const API_BASE = 'https://4ldsp24l-3000.euw.devtunnels.ms';
+        
+        // Global variables
+        let currentUser = null;
+        let currentToken = null;
+        let currentBlock = '';
+        let currentProperties = [];
+        let currentMarkers = [];
+        let currentMode = 'view'; // 'view' or 'add'
+        let viewer = null;
+        let isGridView = true;
+        let selectedPropertyId = null;
+        let editingPropertyId = null;
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Check authentication
+            await checkAuth();
+            
+            if (currentUser) {
+                await initDashboard();
+            }
+        });
+        
+        // Check authentication
+        async function checkAuth() {
+            currentToken = localStorage.getItem('token');
+            const storedUser = localStorage.getItem('user');
+            
+            if (!currentToken || !storedUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            try {
+                currentUser = JSON.parse(storedUser);
+                await loadUserProfile();
+            } catch (error) {
+                console.error('Auth error:', error);
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Load user profile
+        async function loadUserProfile() {
+            try {
+                const response = await fetch(`${API_BASE}/api/profile`, {
+                    headers: { 
+                        'Authorization': currentToken,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.status === 401) {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = 'index.html';
+                    return;
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentUser = data.user;
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    
+                    // Update UI
+                    updateUserUI();
+                } else {
+                    throw new Error(data.error || 'Failed to load profile');
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showAlert('Error loading profile', 'error');
+            }
+        }
+        
+        // Update user UI
+        function updateUserUI() {
+            document.getElementById('user-name').textContent = currentUser.fullname;
+            document.getElementById('user-email').textContent = currentUser.email;
+            document.getElementById('user-balance').textContent = parseFloat(currentUser.balance || 0).toFixed(2);
+            document.getElementById('status-text').textContent = currentUser.status.charAt(0).toUpperCase() + currentUser.status.slice(1);
+            
+            // Update status badge
+            const badge = document.getElementById('status-badge');
+            badge.className = `status-badge status-${currentUser.status}`;
+            
+            // Update avatar
+            const avatar = document.getElementById('user-avatar');
+            if (currentUser.photo) {
+                avatar.src = currentUser.photo;
+            } else {
+                avatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.fullname)}&background=${encodeURIComponent(getRandomColor())}&color=fff&size=256`;
+            }
+        }
+        
+        // Get random color for avatar
+        function getRandomColor() {
+            const colors = ['3a86ff', '8338ec', 'ff006e', 'ffbe0b', '38b000'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Initialize dashboard
+        async function initDashboard() {
+            // Load initial data
+            await Promise.all([
+                loadPropertyStats(),
+                loadRecentProperties(),
+                loadAllProperties()
+            ]);
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Start auto-refresh
+            startAutoRefresh();
+            
+            // Show welcome message
+            if (currentUser.status === 'approved') {
+                setTimeout(() => {
+                    showAlert(`Welcome back, ${currentUser.fullname}!`, 'success');
+                }, 1000);
+            }
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Block selection
+            document.getElementById('blockSelect').addEventListener('change', function(e) {
+                currentBlock = e.target.value;
+                if (currentBlock) {
+                    loadBlockImage();
+                } else {
+                    resetImageDisplay();
+                }
+            });
+            
+            // Close modals with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAllModals();
+                }
+            });
+            
+            // Close modals when clicking outside
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal-overlay')) {
+                    closeAllModals();
+                }
+            });
+        }
+        
+        // Load block image
+        function loadBlockImage() {
+            if (!currentBlock) return;
+            
+            const blockNumber = currentBlock.replace('block', '');
+            const imageUrl = `images/block${blockNumber}.jpg`;
+            
+            initOpenSeadragon(imageUrl);
+            
+            // Update UI
+            document.getElementById('map-title').textContent = `Block ${blockNumber} - Property Map`;
+            document.getElementById('properties-title').textContent = `Properties in Block ${blockNumber}`;
+            document.getElementById('map-subtitle').innerHTML = `
+                <span id="click-info">Click property markers to view details</span>
+                <span style="margin-left: 12px; color: var(--primary); font-weight: 600;">• ${currentProperties.length} properties found</span>
+            `;
+            
+            // Load properties for this block
+            loadAllProperties(currentBlock);
+        }
+        
+        // Initialize OpenSeadragon
+        function initOpenSeadragon(imageUrl) {
+            // Clear existing viewer
+            if (viewer) {
+                viewer.destroy();
+                viewer = null;
+            }
+            
+            // Clear markers
+            clearMarkers();
+            
+            // Initialize viewer
+            viewer = OpenSeadragon({
+                id: 'openseadragon-viewer',
+                prefixUrl: 'https://cdnjs.cloudflare.com/ajax/libs/openseadragon/3.1.0/images/',
+                tileSources: {
+                    type: 'image',
+                    url: imageUrl
+                },
+                showNavigator: true,
+                animationTime: 0.5,
+                blendTime: 0.1,
+                constrainDuringPan: true,
+                maxZoomPixelRatio: 2,
+                minZoomImageRatio: 0.5,
+                zoomPerClick: 2,
+                gestureSettingsMouse: {
+                    clickToZoom: false
+                }
+            });
+            
+            // Add click handler for adding properties
+            viewer.addHandler("canvas-click", (event) => {
+                if (currentMode !== 'add' || !currentBlock || !viewer) return;
+                
+                const viewportPoint = viewer.viewport.pointFromPixel(event.position);
+                const imagePoint = viewer.viewport.viewportToImageCoordinates(viewportPoint);
+                
+                // Round to 4 decimal places
+                const x = Math.round(imagePoint.x * 10000) / 10000;
+                const y = Math.round(imagePoint.y * 10000) / 10000;
+                
+                // Convert to percentage for display
+                const xPercent = (x * 100).toFixed(2);
+                const yPercent = (y * 100).toFixed(2);
+                
+                // Store coordinates
+                document.getElementById('propertyX').value = x;
+                document.getElementById('propertyY').value = y;
+                document.getElementById('propertyBlock').value = currentBlock;
+                
+                // Update coordinates display
+                updateCoordinatesDisplay(xPercent, yPercent);
+                
+                // Show property modal
+                showAddPropertyModal();
+            });
+            
+            // Add mouse move handler for coordinates
+            viewer.addHandler('canvas-move', function(event) {
+                if (!viewer) return;
+                
+                const viewportPoint = viewer.viewport.pointFromPixel(event.position);
+                const imagePoint = viewer.viewport.viewportToImageCoordinates(viewportPoint);
+                
+                const xPercent = (imagePoint.x * 100).toFixed(2);
+                const yPercent = (imagePoint.y * 100).toFixed(2);
+                
+                updateCoordinatesDisplay(xPercent, yPercent);
+            });
+            
+            // Update markers on viewport change
+            viewer.addHandler("viewport-change", updateMarkerPositions);
+            
+            // Add property to viewer when ready
+            viewer.addHandler("open", updateMarkers);
+        }
+        
+        // Update coordinates display
+        function updateCoordinatesDisplay(xPercent, yPercent) {
+            document.getElementById('coordinatesDisplay').innerHTML = `
+                <i class="fas fa-crosshairs"></i> Coordinates: ${xPercent}%, ${yPercent}%
+            `;
+        }
+        
+        // Clear markers
+        function clearMarkers() {
+            const container = document.getElementById('marker-container');
+            if (container) {
+                container.innerHTML = '';
+            }
+            currentMarkers = [];
+        }
+        
+        // Update markers
+        function updateMarkers() {
+            clearMarkers();
+            
+            if (!currentBlock || !viewer) return;
+            
+            const container = document.getElementById('marker-container');
+            if (!container) return;
+            
+            // Filter properties for current block
+            const blockProperties = currentProperties.filter(p => p.block === currentBlock);
+            
+            blockProperties.forEach(property => {
+                createMarker(property);
+            });
+        }
+        
+        // Create marker
+        function createMarker(property) {
+            const marker = document.createElement('div');
+            marker.className = `property-marker marker-${property.type}`;
+            marker.dataset.propertyId = property.id;
+            marker.dataset.x = property.x_coordinate;
+            marker.dataset.y = property.y_coordinate;
+            
+            // Add tooltip
+            const tooltip = document.createElement('div');
+            tooltip.className = 'marker-tooltip';
+            tooltip.innerHTML = `
+                <strong>$${parseFloat(property.price).toLocaleString()}</strong><br>
+                <small>${property.measures || 'Property'}</small>
+            `;
+            marker.appendChild(tooltip);
+            
+            // Add click handler
+            marker.onclick = (e) => {
+                e.stopPropagation();
+                viewPropertyDetails(property.id);
+            };
+            
+            // Add to container
+            document.getElementById('marker-container').appendChild(marker);
+            
+            // Position marker
+            updateMarkerPosition(marker);
+            
+            return marker;
+        }
+        
+        // Update marker position
+        function updateMarkerPosition(marker) {
+            if (!viewer) return;
+            
+            const x = parseFloat(marker.dataset.x);
+            const y = parseFloat(marker.dataset.y);
+            
+            const imagePoint = new OpenSeadragon.Point(x, y);
+            const viewportPoint = viewer.viewport.imageToViewportCoordinates(imagePoint);
+            const pixelPoint = viewer.viewport.viewportToViewerElementCoordinates(viewportPoint);
+            
+            marker.style.left = `${pixelPoint.x}px`;
+            marker.style.top = `${pixelPoint.y}px`;
+        }
+        
+        // Update all marker positions
+        function updateMarkerPositions() {
+            if (!viewer) return;
+            
+            const markers = document.querySelectorAll('.property-marker');
+            markers.forEach(marker => {
+                updateMarkerPosition(marker);
+            });
+        }
+        
+        // Set mode (view/add)
+        function setMode(mode) {
+            currentMode = mode;
+            
+            // Update UI
+            document.querySelectorAll('.mode-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.querySelector(`.mode-option[data-mode="${mode}"]`).classList.add('selected');
+            
+            // Update click info
+            const clickInfo = document.getElementById('click-info');
+            if (mode === 'view') {
+                clickInfo.textContent = 'Click property markers to view details';
+            } else {
+                clickInfo.textContent = 'Click on the map to add new property ($5.00 fee)';
+            }
+        }
+        
+        // Load property statistics
+        async function loadPropertyStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/all-properties?limit=100`, {
+                    headers: { 'Authorization': currentToken }
+                });
+                
+                const data = await response.json();
+                if (data.properties) {
+                    const totalViews = data.properties.reduce((sum, p) => sum + (p.view_count || 0), 0);
+                    const totalValue = data.properties.reduce((sum, p) => sum + parseFloat(p.price || 0), 0);
+                    const uniqueBlocks = new Set(data.properties.map(p => p.block)).size;
+                    
+                    document.getElementById('total-properties').textContent = data.properties.length;
+                    document.getElementById('active-blocks').textContent = uniqueBlocks;
+                    document.getElementById('total-value').textContent = `$${totalValue.toLocaleString()}`;
+                    document.getElementById('total-views').textContent = totalViews.toLocaleString();
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        // Load all properties
+        async function loadAllProperties(block = '', type = '') {
+            try {
+                showLoading(true);
+                
+                let url = `${API_BASE}/api/all-properties`;
+                const params = new URLSearchParams();
+                if (block) params.append('block', block);
+                if (type) params.append('type', type);
+                
+                if (params.toString()) {
+                    url += '?' + params.toString();
+                }
+                
+                const response = await fetch(url, {
+                    headers: { 'Authorization': currentToken }
+                });
+                
+                const data = await response.json();
+                currentProperties = data.properties || [];
+                
+                displayProperties();
+                updateMarkers();
+                
+            } catch (error) {
+                console.error('Error loading properties:', error);
+                showAlert('Error loading properties', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        // Show/hide loading state
+        function showLoading(show) {
+            const loading = document.getElementById('loadingState');
+            const grid = document.getElementById('propertiesGrid');
+            
+            if (show) {
+                loading.style.display = 'block';
+                grid.style.display = 'none';
+            } else {
+                loading.style.display = 'none';
+                grid.style.display = 'grid';
+            }
+        }
+        
+        // Display properties in grid
+        function displayProperties() {
+            const container = document.getElementById('propertiesGrid');
+            if (!container) return;
+            
+            if (currentProperties.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-home"></i>
+                        <h3>No Properties Found</h3>
+                        <p>Select a block and add properties by clicking on the map or using the Add Property button</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = currentProperties.map(property => `
+                <div class="property-card" data-property-id="${property.id}">
+                    <div class="property-header">
+                        <div class="property-type type-${property.type}">
+                            <i class="fas fa-${property.type === 'rent' ? 'key' : property.type === 'sell' ? 'home' : 'tractor'}"></i>
+                            ${property.type === 'rent' ? 'For Rent' : property.type === 'sell' ? 'For Sale' : 'Farm/Land'}
+                        </div>
+                        <h3 class="property-title">${property.measures || 'Property'}</h3>
+                        <div class="property-price">$${parseFloat(property.price).toLocaleString()}</div>
+                    </div>
+                    
+                    <div class="property-details">
+                        <div class="property-features">
+                            <div class="feature">
+                                <div class="feature-number">${property.bedrooms || 0}</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-number">${property.bathrooms || 0}</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-number">${property.kitchens || 0}</div>
+                                <div class="feature-label">Kitchens</div>
+                            </div>
+                        </div>
+                        
+                        <div class="property-description">
+                            ${property.description || 'No description available.'}
+                        </div>
+                    </div>
+                    
+                    <div class="property-footer">
+                        <div class="property-owner">
+                            <img src="${property.user_photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(property.user_name || 'User')}&background=667eea&color=fff`}" 
+                                 alt="${property.user_name}" class="owner-avatar">
+                            <div class="owner-info">
+                                <h4>${property.user_name || 'Unknown'}</h4>
+                                <p>Block ${property.block}</p>
+                            </div>
+                        </div>
+                        <div class="property-time">
+                            <i class="far fa-clock"></i>
+                            <span>${formatTimeAgo(property.created_at)}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="property-actions">
+                        <button class="btn btn-primary btn-sm" onclick="viewPropertyDetails(${property.id})">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                        ${property.user_id === currentUser?.id ? `
+                            <button class="btn btn-outline btn-sm" onclick="editProperty(${property.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="deleteProperty(${property.id})" style="color: var(--danger);">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Load recent properties
+        async function loadRecentProperties() {
+            try {
+                const response = await fetch(`${API_BASE}/api/recent-properties`, {
+                    headers: { 'Authorization': currentToken }
+                });
+                
+                const data = await response.json();
+                displayRecentProperties(data.properties || []);
+            } catch (error) {
+                console.error('Error loading recent properties:', error);
+            }
+        }
+        
+        // Display recent properties
+        function displayRecentProperties(properties) {
+            const container = document.getElementById('recentList');
+            if (!container) return;
+            
+            if (properties.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-home"></i>
+                        <h3 style="font-size: 18px;">No Recent Listings</h3>
+                        <p>Properties will appear here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = properties.slice(0, 5).map(property => `
+                <a href="javascript:void(0)" class="recent-item" onclick="viewPropertyDetails(${property.id})">
+                    <div class="recent-type recent-${property.type}"></div>
+                    <div class="recent-content">
+                        <div class="recent-title">${property.measures || 'Property'}</div>
+                        <div class="recent-price">$${parseFloat(property.price).toLocaleString()}</div>
+                    </div>
+                    <div class="recent-time">${property.time_ago || formatTimeAgo(property.created_at)}</div>
+                </a>
+            `).join('');
+        }
+        
+        // Format time ago
+        function formatTimeAgo(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            if (diffHours < 24) return `${diffHours}h ago`;
+            if (diffDays < 7) return `${diffDays}d ago`;
+            return date.toLocaleDateString();
+        }
+        
+        // Apply filters
+        function applyFilters() {
+            const type = document.getElementById('typeFilter').value;
+            const block = document.getElementById('blockSelect').value;
+            loadAllProperties(block, type);
+        }
+        
+        // Clear filters
+        function clearFilters() {
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('blockSelect').value = '';
+            document.getElementById('sortFilter').value = 'newest';
+            currentBlock = '';
+            resetImageDisplay();
+            loadAllProperties();
+        }
+        
+        // Sort properties
+        function sortProperties() {
+            const sortBy = document.getElementById('sortFilter').value;
+            
+            let sortedProperties = [...currentProperties];
+            
+            switch(sortBy) {
+                case 'newest':
+                    sortedProperties.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                    break;
+                case 'oldest':
+                    sortedProperties.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+                    break;
+                case 'price_high':
+                    sortedProperties.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
+                    break;
+                case 'price_low':
+                    sortedProperties.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
+                    break;
+            }
+            
+            currentProperties = sortedProperties;
+            displayProperties();
+        }
+        
+        // Reset image display
+        function resetImageDisplay() {
+            if (viewer) {
+                viewer.destroy();
+                viewer = null;
+            }
+            
+            document.getElementById('map-title').textContent = 'Select a City Block to Begin';
+            document.getElementById('properties-title').textContent = 'All Properties';
+            document.getElementById('map-subtitle').innerHTML = `
+                <span id="click-info">Select a block from dropdown to view map</span>
+                <span style="margin-left: 12px; color: var(--primary); font-weight: 600;">• Listing Fee: $5.00</span>
+            `;
+            document.getElementById('coordinatesDisplay').innerHTML = '<i class="fas fa-crosshairs"></i> Coordinates: None';
+            
+            clearMarkers();
+        }
+        
+        // Toggle view mode
+        function toggleView() {
+            const toggleBtn = document.getElementById('toggleViewBtn');
+            const icon = toggleBtn.querySelector('i');
+            const text = toggleBtn.querySelector('span');
+            
+            isGridView = !isGridView;
+            
+            if (isGridView) {
+                icon.className = 'fas fa-th-large';
+                text.textContent = ' Grid View';
+                document.getElementById('propertiesGrid').style.gridTemplateColumns = 'repeat(auto-fill, minmax(400px, 1fr))';
+            } else {
+                icon.className = 'fas fa-list';
+                text.textContent = ' List View';
+                document.getElementById('propertiesGrid').style.gridTemplateColumns = '1fr';
+            }
+        }
+        
+        // Refresh properties
+        function refreshProperties() {
+            loadAllProperties(currentBlock);
+            loadRecentProperties();
+            loadPropertyStats();
+        }
+        
+        // Show add property modal
+        function showAddPropertyModal() {
+            if (!currentBlock) {
+                showAlert('Please select a block first', 'warning');
+                return;
+            }
+            
+            if (currentUser.balance < 5.00) {
+                showAlert(`Insufficient balance. You need $5.00 to post a property. Your balance: $${currentUser.balance.toFixed(2)}`, 'error');
+                return;
+            }
+            
+            document.getElementById('modal-title-text').textContent = 'Add New Property';
+            document.getElementById('propertyForm').reset();
+            document.getElementById('propertyId').value = '';
+            editingPropertyId = null;
+            
+            // Set default values for new property
+            document.getElementById('propertyBlock').value = currentBlock;
+            document.getElementById('propertyType').value = '';
+            document.getElementById('propertyPrice').value = '';
+            document.getElementById('propertyMeasures').value = '';
+            document.getElementById('propertyBedrooms').value = '0';
+            document.getElementById('propertyBathrooms').value = '0';
+            document.getElementById('propertyKitchens').value = '0';
+            document.getElementById('propertyDescription').value = '';
+            document.getElementById('propertyVideo').value = '';
+            
+            document.getElementById('propertyModal').style.display = 'flex';
+        }
+        
+        // Close property modal
+        function closePropertyModal() {
+            document.getElementById('propertyModal').style.display = 'none';
+            document.getElementById('propertyAlert').style.display = 'none';
+            editingPropertyId = null;
+        }
+        
+        // Submit property form
+        async function submitPropertyForm() {
+            const form = document.getElementById('propertyForm');
+            const submitBtn = document.getElementById('submitPropertyBtn');
+            
+            if (!form.checkValidity()) {
+                showPropertyAlert('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const propertyData = {
+                block: document.getElementById('propertyBlock').value,
+                type: document.getElementById('propertyType').value,
+                x: document.getElementById('propertyX').value,
+                y: document.getElementById('propertyY').value,
+                measures: document.getElementById('propertyMeasures').value,
+                price: document.getElementById('propertyPrice').value,
+                bedrooms: document.getElementById('propertyBedrooms').value,
+                bathrooms: document.getElementById('propertyBathrooms').value,
+                kitchens: document.getElementById('propertyKitchens').value,
+                description: document.getElementById('propertyDescription').value,
+                status: 'active'
+            };
+            
+            // Check for new property (requires coordinates)
+            if (!propertyData.x || !propertyData.y) {
+                showPropertyAlert('Please select a location on the map first', 'error');
+                return;
+            }
+            
+            // Check balance for new property
+            if (!editingPropertyId && currentUser.balance < 5.00) {
+                showPropertyAlert(`Insufficient balance. You need $5.00 to post a property.`, 'error');
+                return;
+            }
+            
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="loading"></div> Processing...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData();
+                Object.keys(propertyData).forEach(key => {
+                    formData.append(key, propertyData[key]);
+                });
+                
+                // Add video file if selected
+                const videoFile = document.getElementById('propertyVideo').files[0];
+                if (videoFile) {
+                    if (videoFile.size > 50 * 1024 * 1024) {
+                        throw new Error('Video file is too large. Maximum size is 50MB.');
+                    }
+                    formData.append('video', videoFile);
+                }
+                
+                let response;
+                if (editingPropertyId) {
+                    // Edit existing property
+                    response = await fetch(`${API_BASE}/api/properties/${editingPropertyId}`, {
+                        method: 'PUT',
+                        headers: { 'Authorization': currentToken },
+                        body: formData
+                    });
+                } else {
+                    // Add new property
+                    response = await fetch(`${API_BASE}/api/properties`, {
+                        method: 'POST',
+                        headers: { 'Authorization': currentToken },
+                        body: formData
+                    });
+                }
+                
+                const data = await response.json();
+                if (data.success) {
+                    showPropertyAlert(data.message, 'success');
+                    
+                    // Update user balance if new property
+                    if (!editingPropertyId) {
+                        currentUser.balance = data.newBalance;
+                        document.getElementById('user-balance').textContent = data.newBalance.toFixed(2);
+                    }
+                    
+                    // Refresh data
+                    setTimeout(() => {
+                        closePropertyModal();
+                        refreshProperties();
+                        loadUserProfile();
+                    }, 1500);
+                    
+                } else {
+                    showPropertyAlert(data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error saving property:', error);
+                showPropertyAlert(error.message || 'Error saving property', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+        
+        // Show property alert
+        function showPropertyAlert(message, type) {
+            const alertDiv = document.getElementById('propertyAlert');
+            alertDiv.innerHTML = `
+                <div class="alert alert-${type}">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <div>${message}</div>
+                </div>
+            `;
+            alertDiv.style.display = 'block';
+        }
+        
+        // View property details
+        async function viewPropertyDetails(propertyId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/properties/${propertyId}`, {
+                    headers: { 'Authorization': currentToken }
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    const property = data.property;
+                    const modalContent = document.getElementById('propertyDetailsContent');
+                    
+                    modalContent.innerHTML = `
+                        <div style="margin-bottom: 32px;">
+                            <div class="property-type type-${property.type}" style="display: inline-block; margin-bottom: 20px;">
+                                <i class="fas fa-${property.type === 'rent' ? 'key' : property.type === 'sell' ? 'home' : 'tractor'}"></i>
+                                ${property.type === 'rent' ? 'For Rent' : property.type === 'sell' ? 'For Sale' : 'Farm/Land'}
+                            </div>
+                            <h3 style="font-size: 28px; margin-bottom: 16px; color: var(--dark); font-weight: 800;">${property.measures || 'Property'}</h3>
+                            <div class="property-price" style="font-size: 42px; margin-bottom: 24px; font-weight: 900;">$${parseFloat(property.price).toLocaleString()}</div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px;">
+                            <div style="text-align: center; padding: 20px; background: var(--gray-lighter); border-radius: 12px;">
+                                <div style="font-size: 28px; font-weight: 900; color: var(--dark);">${property.bedrooms || 0}</div>
+                                <div style="font-size: 14px; color: var(--gray); font-weight: 600;">Bedrooms</div>
+                            </div>
+                            <div style="text-align: center; padding: 20px; background: var(--gray-lighter); border-radius: 12px;">
+                                <div style="font-size: 28px; font-weight: 900; color: var(--dark);">${property.bathrooms || 0}</div>
+                                <div style="font-size: 14px; color: var(--gray); font-weight: 600;">Bathrooms</div>
+                            </div>
+                            <div style="text-align: center; padding: 20px; background: var(--gray-lighter); border-radius: 12px;">
+                                <div style="font-size: 28px; font-weight: 900; color: var(--dark);">${property.kitchens || 0}</div>
+                                <div style="font-size: 14px; color: var(--gray); font-weight: 600;">Kitchens</div>
+                            </div>
+                            <div style="text-align: center; padding: 20px; background: var(--gray-lighter); border-radius: 12px;">
+                                <div style="font-size: 28px; font-weight: 900; color: var(--dark);">Block ${property.block}</div>
+                                <div style="font-size: 14px; color: var(--gray); font-weight: 600;">Location</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <h4 style="font-size: 18px; margin-bottom: 12px; color: var(--dark); font-weight: 700;">Description</h4>
+                            <p style="color: var(--gray); line-height: 1.7; font-size: 15px; font-weight: 500;">${property.description || 'No description available.'}</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <h4 style="font-size: 18px; margin-bottom: 12px; color: var(--dark); font-weight: 700;">Owner Information</h4>
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <img src="${property.user_photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(property.user_name || 'User')}&background=667eea&color=fff`}" 
+                                     alt="${property.user_name}" style="width: 56px; height: 56px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                                <div>
+                                    <div style="font-weight: 800; color: var(--dark); font-size: 16px;">${property.user_name || 'Unknown'}</div>
+                                    <div style="color: var(--gray); font-size: 14px; font-weight: 500;">${property.user_email || ''}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${property.video_path ? `
+                            <div style="margin-bottom: 32px;">
+                                <h4 style="font-size: 18px; margin-bottom: 12px; color: var(--dark); font-weight: 700;">Property Video</h4>
+                                <video controls style="width: 100%; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                                    <source src="${API_BASE}/uploads/${property.video_path}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        ` : ''}
+                        
+                        <div style="display: flex; gap: 16px; margin-top: 32px;">
+                            ${property.user_id !== currentUser?.id ? `
+                                <button class="btn btn-success" onclick="showPurchaseRequestModal(${property.id}, '${property.type}')" style="flex: 1;">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    ${property.type === 'rent' ? 'Request to Rent' : 'Request to Purchase'}
+                                </button>
+                            ` : ''}
+                            ${property.user_id === currentUser?.id ? `
+                                <button class="btn btn-primary" onclick="editProperty(${property.id})">
+                                    <i class="fas fa-edit"></i>
+                                    Edit Property
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteProperty(${property.id})">
+                                    <i class="fas fa-trash"></i>
+                                    Delete
+                                </button>
+                            ` : ''}
+                        </div>
+                    `;
+                    
+                    document.getElementById('propertyDetailsModal').style.display = 'flex';
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error loading property details:', error);
+                showAlert('Error loading property details', 'error');
+            }
+        }
+        
+        // Close property details modal
+        function closePropertyDetailsModal() {
+            document.getElementById('propertyDetailsModal').style.display = 'none';
+        }
+        
+        // Edit property
+        async function editProperty(propertyId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/properties/${propertyId}`, {
+                    headers: { 'Authorization': currentToken }
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    const property = data.property;
+                    
+                    // Check if user owns this property
+                    if (property.user_id !== currentUser.id) {
+                        showAlert('You can only edit your own properties', 'error');
+                        return;
+                    }
+                    
+                    editingPropertyId = propertyId;
+                    
+                    // Fill form with property data
+                    document.getElementById('modal-title-text').textContent = 'Edit Property';
+                    document.getElementById('propertyId').value = propertyId;
+                    document.getElementById('propertyBlock').value = property.block;
+                    document.getElementById('propertyType').value = property.type;
+                    document.getElementById('propertyX').value = property.x_coordinate;
+                    document.getElementById('propertyY').value = property.y_coordinate;
+                    document.getElementById('propertyPrice').value = property.price;
+                    document.getElementById('propertyMeasures').value = property.measures || '';
+                    document.getElementById('propertyBedrooms').value = property.bedrooms || 0;
+                    document.getElementById('propertyBathrooms').value = property.bathrooms || 0;
+                    document.getElementById('propertyKitchens').value = property.kitchens || 0;
+                    document.getElementById('propertyDescription').value = property.description || '';
+                    
+                    // Show modal
+                    document.getElementById('propertyModal').style.display = 'flex';
+                    
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error loading property for edit:', error);
+                showAlert('Error loading property for edit', 'error');
+            }
+        }
+        
+        // Delete property
+       // Delete property - FIXED VERSION
+async function deleteProperty(propertyId) {
+    const deleteVideo = confirm('Do you also want to delete the video file (if any)?');
+    
+    if (!confirm('Are you sure you want to delete this property? This action cannot be undone.')) {
+        return;
+    }
+    
+    try {
+        const response = await fetch(`${API_BASE}/api/properties/${propertyId}?deleteVideo=${deleteVideo}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': currentToken }
+        });
+        
+        const data = await response.json();
+        if (data.success) {
+            showAlert('Property deleted successfully', 'success');
+            closePropertyDetailsModal();
+            refreshProperties();
+        } else {
+            showAlert(data.error, 'error');
+        }
+    } catch (error) {
+        console.error('Error deleting property:', error);
+        showAlert('Error deleting property', 'error');
+    }
+}
+        
+        // Show purchase request modal
+        function showPurchaseRequestModal(propertyId, propertyType) {
+            selectedPropertyId = propertyId;
+            const action = propertyType === 'rent' ? 'rent' : 'buy';
+            
+            document.getElementById('purchaseContent').innerHTML = `
+                <div style="margin-bottom: 32px;">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Note:</strong> You are requesting to ${action === 'rent' ? 'rent' : 'purchase'} this property.
+                            The admin will review your request and contact you via email.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Additional Message (Optional)</label>
+                    <textarea id="purchaseMessage" class="form-control" 
+                              placeholder="Add any additional information or questions for the seller/admin..." 
+                              rows="4" style="resize: vertical;"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 16px; margin-top: 32px;">
+                    <button class="btn btn-success" onclick="submitPurchaseRequest('${action}')" style="flex: 1;">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit ${action === 'rent' ? 'Rent' : 'Purchase'} Request
+                    </button>
+                    <button class="btn btn-outline" onclick="closePurchaseModal()">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('propertyDetailsModal').style.display = 'none';
+            document.getElementById('purchaseModal').style.display = 'flex';
+        }
+        
+        // Close purchase modal
+        function closePurchaseModal() {
+            document.getElementById('purchaseModal').style.display = 'none';
+            selectedPropertyId = null;
+        }
+        
+        // Submit purchase request
+        async function submitPurchaseRequest(action) {
+            const message = document.getElementById('purchaseMessage')?.value || '';
+            
+            if (!selectedPropertyId) {
+                showAlert('No property selected', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/purchase-requests`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': currentToken,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        property_id: selectedPropertyId,
+                        action: action,
+                        message: message
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showAlert(data.message, 'success');
+                    closePurchaseModal();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error submitting purchase request:', error);
+                showAlert('Error submitting purchase request', 'error');
+            }
+        }
+        
+        // Show my properties
+        async function showMyProperties() {
+            try {
+                const response = await fetch(`${API_BASE}/api/my-properties`, {
+                    headers: { 'Authorization': currentToken }
+                });
+                
+                const data = await response.json();
+                const modalContent = document.getElementById('myPropertiesContent');
+                
+                if (data.properties && data.properties.length > 0) {
+                    modalContent.innerHTML = `
+                        <div style="margin-bottom: 24px;">
+                            <h3 style="color: var(--dark); margin-bottom: 16px; font-size: 20px; font-weight: 700;">
+                                <i class="fas fa-home"></i> Your Properties (${data.properties.length})
+                            </h3>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 16px; max-height: 400px; overflow-y: auto; padding-right: 8px;">
+                            ${data.properties.map(property => `
+                                <div style="background: var(--gray-lighter); border-radius: 12px; padding: 20px; border: 1px solid var(--gray-light);">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                                        <div>
+                                            <div style="font-weight: 800; color: var(--dark); margin-bottom: 4px;">${property.measures || 'Property'}</div>
+                                            <div style="display: flex; align-items: center; gap: 12px;">
+                                                <span class="property-type type-${property.type}" style="padding: 4px 12px; font-size: 12px;">
+                                                    ${property.type === 'rent' ? 'For Rent' : property.type === 'sell' ? 'For Sale' : 'Farm/Land'}
+                                                </span>
+                                                <span style="font-weight: 800; color: var(--success);">$${parseFloat(property.price).toLocaleString()}</span>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: right;">
+                                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 4px;">Block ${property.block}</div>
+                                            <div style="font-size: 11px; color: var(--gray);">${formatTimeAgo(property.created_at)}</div>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 12px;">
+                                        <button class="btn btn-primary btn-sm" onclick="viewPropertyDetails(${property.id})">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" onclick="editProperty(${property.id})">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+                                        <button class="btn btn-outline btn-sm" onclick="deleteProperty(${property.id})" style="color: var(--danger);">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    modalContent.innerHTML = `
+                        <div style="text-align: center; padding: 40px;">
+                            <i class="fas fa-home" style="font-size: 64px; color: var(--gray-light); margin-bottom: 20px;"></i>
+                            <h3 style="color: var(--dark); margin-bottom: 12px; font-weight: 700;">No Properties Found</h3>
+                            <p style="color: var(--gray); font-weight: 500;">You haven't posted any properties yet. Add your first property by clicking on the map!</p>
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('myPropertiesModal').style.display = 'flex';
+            } catch (error) {
+                console.error('Error loading my properties:', error);
+                document.getElementById('myPropertiesContent').innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="color: var(--danger); font-weight: 700;">Error loading properties</div>
+                        <p style="color: var(--gray); margin-top: 8px;">${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Close my properties modal
+        function closeMyPropertiesModal() {
+            document.getElementById('myPropertiesModal').style.display = 'none';
+        }
+        
+        // Show purchase requests
+        async function showPurchaseRequests() {
+            try {
+                const response = await fetch(`${API_BASE}/api/my-purchase-requests`, {
+                    headers: { 'Authorization': currentToken }
+                });
+                
+                const data = await response.json();
+                const modalContent = document.getElementById('purchaseRequestsContent');
+                
+                if (data.requests && data.requests.length > 0) {
+                    modalContent.innerHTML = `
+                        <div style="margin-bottom: 24px;">
+                            <h3 style="color: var(--dark); margin-bottom: 16px; font-size: 20px; font-weight: 700;">
+                                <i class="fas fa-history"></i> Your Purchase Requests (${data.requests.length})
+                            </h3>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 16px; max-height: 400px; overflow-y: auto; padding-right: 8px;">
+                            ${data.requests.map(request => `
+                                <div style="background: var(--gray-lighter); border-radius: 12px; padding: 20px; border: 1px solid var(--gray-light);">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                                        <div>
+                                            <div style="font-weight: 800; color: var(--dark); margin-bottom: 4px;">Block ${request.block} - ${request.measures || 'Property'}</div>
+                                            <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px;">
+                                                <span style="background: ${request.action === 'buy' ? 'var(--danger)' : 'var(--warning)'}; 
+                                                      color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">
+                                                    ${request.action === 'buy' ? 'PURCHASE' : 'RENT'}
+                                                </span>
+                                                <span style="font-weight: 800; color: var(--success);">$${parseFloat(request.price).toLocaleString()}</span>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: right;">
+                                            <div style="font-size: 14px; color: var(--${request.status === 'approved' ? 'success' : request.status === 'rejected' ? 'danger' : 'warning'}); 
+                                                  font-weight: 700; margin-bottom: 4px;">
+                                                ${request.status.charAt(0).toUpperCase() + request.status.slice(1)}
+                                            </div>
+                                            <div style="font-size: 11px; color: var(--gray);">${formatTimeAgo(request.created_at)}</div>
+                                        </div>
+                                    </div>
+                                    ${request.message ? `
+                                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--gray-light);">
+                                            <div style="font-size: 13px; color: var(--gray);">
+                                                <strong>Your message:</strong> ${request.message}
+                                            </div>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    modalContent.innerHTML = `
+                        <div style="text-align: center; padding: 40px;">
+                            <i class="fas fa-handshake" style="font-size: 64px; color: var(--gray-light); margin-bottom: 20px;"></i>
+                            <h3 style="color: var(--dark); margin-bottom: 12px; font-weight: 700;">No Purchase Requests</h3>
+                            <p style="color: var(--gray); font-weight: 500;">You haven't made any purchase or rent requests yet.</p>
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('purchaseRequestsModal').style.display = 'flex';
+            } catch (error) {
+                console.error('Error loading purchase requests:', error);
+                document.getElementById('purchaseRequestsContent').innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="color: var(--danger); font-weight: 700;">Error loading requests</div>
+                        <p style="color: var(--gray); margin-top: 8px;">${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Close purchase requests modal
+        function closePurchaseRequestsModal() {
+            document.getElementById('purchaseRequestsModal').style.display = 'none';
+        }
+        
+        // Close all modals
+        function closeAllModals() {
+            closePropertyModal();
+            closePropertyDetailsModal();
+            closePurchaseModal();
+            closeMyPropertiesModal();
+            closePurchaseRequestsModal();
+        }
+        
+        // Show alert
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                <div>${message}</div>
+            `;
+            
+            // Add to page
+            document.querySelector('.app-container').insertBefore(alertDiv, document.querySelector('.app-header'));
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                alertDiv.style.opacity = '0';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 5000);
+        }
+        
+        // Start auto-refresh
+        function startAutoRefresh() {
+            setInterval(() => {
+                if (currentUser) {
+                    loadRecentProperties();
+                    if (currentBlock) {
+                        loadAllProperties(currentBlock);
+                    }
+                }
+            }, 60000); // Refresh every minute
+        }
+        
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Navigation functions (to be used with menu buttons)
+        function navigateToMyProperties() {
+            showMyProperties();
+        }
+        
+        function navigateToMyRequests() {
+            showPurchaseRequests();
+        }
+        
+        // Add menu buttons to header
+        function addMenuButtons() {
+            const header = document.querySelector('.app-header');
+            const menuDiv = document.createElement('div');
+            menuDiv.style.display = 'flex';
+            menuDiv.style.gap = '12px';
+            menuDiv.style.marginLeft = 'auto';
+            menuDiv.style.marginRight = '24px';
+            
+            menuDiv.innerHTML = `
+                <button class="btn btn-outline" onclick="navigateToMyProperties()" style="padding: 12px 20px;">
+                    <i class="fas fa-home"></i>
+                    My Properties
+                </button>
+                <button class="btn btn-outline" onclick="navigateToMyRequests()" style="padding: 12px 20px;">
+                    <i class="fas fa-history"></i>
+                    My Requests
+                </button>
+            `;
+            
+            header.insertBefore(menuDiv, header.querySelector('.user-profile'));
+        }
+        
+        // Add menu buttons on load
+        setTimeout(addMenuButtons, 1000);
+    </script>
+</body>
+</html>

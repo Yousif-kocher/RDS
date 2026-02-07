@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Real Estate Duhok</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        :root {
+            --primary: #3a86ff;
+            --primary-dark: #2667cc;
+            --secondary: #8338ec;
+            --success: #38b000;
+            --danger: #ff006e;
+            --warning: #ffbe0b;
+            --info: #00bbf9;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --gray-dark: #495057;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --box-shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 100;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-header {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-subtext {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+        
+        .sidebar-nav {
+            padding: 20px 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-left-color: white;
+        }
+        
+        .nav-icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .nav-text {
+            font-weight: 500;
+            font-size: 15px;
+        }
+        
+        .badge {
+            background: var(--danger);
+            color: white;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-left: auto;
+        }
+        
+        .sidebar-footer {
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+        }
+        
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .admin-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .admin-details h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .admin-details p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+            transition: var(--transition);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .header-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+        
+        .header-title p {
+            color: var(--gray);
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .stat-card.pending {
+            border-top-color: var(--warning);
+        }
+        
+        .stat-card.users {
+            border-top-color: var(--info);
+        }
+        
+        .stat-card.requests {
+            border-top-color: var(--secondary);
+        }
+        
+        .stat-card.revenue {
+            border-top-color: var(--success);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .stat-icon {
+            font-size: 32px;
+            color: var(--primary);
+            background: rgba(58, 134, 255, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stat-card.pending .stat-icon {
+            color: var(--warning);
+            background: rgba(255, 190, 11, 0.1);
+        }
+        
+        .stat-card.users .stat-icon {
+            color: var(--info);
+            background: rgba(0, 187, 249, 0.1);
+        }
+        
+        .stat-card.requests .stat-icon {
+            color: var(--secondary);
+            background: rgba(131, 56, 236, 0.1);
+        }
+        
+        .stat-card.revenue .stat-icon {
+            color: var(--success);
+            background: rgba(56, 176, 0, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .trend {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .trend.up {
+            color: var(--success);
+        }
+        
+        .trend.down {
+            color: var(--danger);
+        }
+        
+        /* Content Cards */
+        .content-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--gray-light);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        .data-table thead {
+            background: var(--light);
+        }
+        
+        .data-table th {
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+        
+        .data-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+        
+        .data-table tbody tr {
+            transition: var(--transition);
+        }
+        
+        .data-table tbody tr:hover {
+            background: rgba(58, 134, 255, 0.03);
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 100px;
+        }
+        
+        .status-approved {
+            background: rgba(56, 176, 0, 0.1);
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background: rgba(255, 190, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-rejected {
+            background: rgba(255, 0, 110, 0.1);
+            color: var(--danger);
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 12px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #2d9000;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #e00062;
+            transform: translateY(-2px);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .btn-warning:hover {
+            background: #e6a900;
+            transform: translateY(-2px);
+        }
+        
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #00a0d4;
+            transform: translateY(-2px);
+        }
+        
+        .btn-light {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+        
+        .btn-light:hover {
+            background: #d8d8d8;
+            transform: translateY(-2px);
+        }
+        
+        /* Search and Filters */
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            transition: var(--transition);
+            background: white;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 18px;
+        }
+        
+        .filter-select {
+            padding: 15px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            background: white;
+            color: var(--dark);
+            min-width: 180px;
+            cursor: pointer;
+        }
+        
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--box-shadow);
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 30px 40px 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .modal-body {
+            padding: 30px 40px;
+        }
+        
+        .modal-footer {
+            padding: 20px 40px 30px;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        /* Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .image-card {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .image-header {
+            padding: 20px;
+            background: white;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .image-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .image-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .image-container {
+            padding: 20px;
+            text-align: center;
+            background: white;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            object-fit: contain;
+            border: 1px solid var(--gray-light);
+        }
+        
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(58, 134, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Alerts */
+        .alert {
+            padding: 18px 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .alert-success {
+            background: rgba(56, 176, 0, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        .alert-error {
+            background: rgba(255, 0, 110, 0.1);
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+        
+        .alert-info {
+            background: rgba(0, 187, 249, 0.1);
+            color: var(--info);
+            border-left: 4px solid var(--info);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 80px;
+            }
+            
+            .sidebar .nav-text,
+            .sidebar .logo-text,
+            .sidebar .logo-subtext,
+            .sidebar .admin-details,
+            .sidebar .badge {
+                display: none;
+            }
+            
+            .sidebar .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .sidebar .nav-item {
+                justify-content: center;
+                padding: 20px;
+            }
+            
+            .sidebar .nav-icon {
+                font-size: 20px;
+            }
+            
+            .sidebar-footer {
+                padding: 20px;
+            }
+            
+            .main-content {
+                margin-left: 80px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+                margin-left: 0;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .modal-content {
+                max-width: 100%;
+            }
+            
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Toggle for mobile sidebar */
+        .sidebar-toggle {
+            display: none;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 101;
+            box-shadow: var(--box-shadow);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Toggle Button -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div>
+                    <div class="logo-text">RED Admin</div>
+                    <div class="logo-subtext">Real Estate Duhok</div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-item active" data-tab="dashboard">
+                <div class="nav-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <div class="nav-text">Dashboard</div>
+            </div>
+            
+            <div class="nav-item" data-tab="pending-users">
+                <div class="nav-icon"><i class="fas fa-user-clock"></i></div>
+                <div class="nav-text">Pending Users</div>
+                <div class="badge" id="pending-count">0</div>
+            </div>
+            
+            <div class="nav-item" data-tab="all-users">
+                <div class="nav-icon"><i class="fas fa-users"></i></div>
+                <div class="nav-text">All Users</div>
+            </div>
+            
+            <div class="nav-item" data-tab="purchase-requests">
+                <div class="nav-icon"><i class="fas fa-handshake"></i></div>
+                <div class="nav-text">Purchase Requests</div>
+                <div class="badge" id="requests-count">0</div>
+            </div>
+            
+            <div class="nav-item" data-tab="properties">
+                <div class="nav-icon"><i class="fas fa-home"></i></div>
+                <div class="nav-text">Properties</div>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="admin-details">
+                    <h4 id="admin-name">Administrator</h4>
+                    <p>Super Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Alert Container -->
+        <div id="alert-container"></div>
+        
+        <!-- Dashboard Tab -->
+        <div id="dashboard-tab" class="tab-content active">
+            <div class="header">
+                <div class="header-title">
+                    <h1>Admin Dashboard</h1>
+                    <p>Welcome back! Here's what's happening with your platform today.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="refreshAllData()">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                    <button class="btn btn-light" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card pending">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-pending">0</div>
+                            <div class="stat-label">Pending Approvals</div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                    </div>
+                    <div class="trend up">
+                        <i class="fas fa-arrow-up"></i> <span id="pending-trend">0%</span> from last week
+                    </div>
+                </div>
+                
+                <div class="stat-card users">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-users">0</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="trend up">
+                        <i class="fas fa-arrow-up"></i> <span id="users-trend">0%</span> from last week
+                    </div>
+                </div>
+                
+                <div class="stat-card requests">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-requests">0</div>
+                            <div class="stat-label">Pending Requests</div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                    </div>
+                    <div class="trend down">
+                        <i class="fas fa-arrow-down"></i> <span id="requests-trend">0%</span> from last week
+                    </div>
+                </div>
+                
+                <div class="stat-card revenue">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-revenue">$0</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="trend up">
+                        <i class="fas fa-arrow-up"></i> <span id="revenue-trend">0%</span> from last week
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Activity</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-light btn-sm">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                        <button class="btn btn-light btn-sm">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Activity</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-activity-body">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 40px;">
+                                    <div class="loading"></div> Loading activity...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pending Users Tab -->
+        <div id="pending-users-tab" class="tab-content">
+            <div class="header">
+                <div class="header-title">
+                    <h1>Pending User Approvals</h1>
+                    <p>Review and approve new user registrations</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="loadPendingUsers()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="pending-search" placeholder="Search pending users...">
+                    </div>
+                    <select class="filter-select" id="pending-sort">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User Details</th>
+                                <th>Contact Info</th>
+                                <th>Registration Date</th>
+                                <th>Documents</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pending-users-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 60px;">
+                                    <div class="loading"></div> Loading pending users...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- All Users Tab -->
+        <div id="all-users-tab" class="tab-content">
+            <div class="header">
+                <div class="header-title">
+                    <h1>All Users</h1>
+                    <p>Manage all registered users in the system</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="loadAllUsers()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="users-search" placeholder="Search users by name, email, or phone...">
+                    </div>
+                    <select class="filter-select" id="users-filter">
+                        <option value="all">All Users</option>
+                        <option value="approved">Approved Only</option>
+                        <option value="pending">Pending Only</option>
+                    </select>
+                    <select class="filter-select" id="users-sort">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="balance">Highest Balance</option>
+                    </select>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User Details</th>
+                                <th>Contact</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-users-body">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 60px;">
+                                    <div class="loading"></div> Loading users...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Purchase Requests Tab -->
+        <div id="purchase-requests-tab" class="tab-content">
+            <div class="header">
+                <div class="header-title">
+                    <h1>Purchase & Rent Requests</h1>
+                    <p>Manage property purchase and rental requests</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="loadPurchaseRequests()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="requests-search" placeholder="Search requests...">
+                    </div>
+                    <select class="filter-select" id="requests-filter">
+                        <option value="all">All Requests</option>
+                        <option value="pending">Pending Only</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Property Details</th>
+                                <th>Buyer Details</th>
+                                <th>Seller Details</th>
+                                <th>Type</th>
+                                <th>Price</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchase-requests-body">
+                            <tr>
+                                <td colspan="9" style="text-align: center; padding: 60px;">
+                                    <div class="loading"></div> Loading purchase requests...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Properties Tab -->
+        <div id="properties-tab" class="tab-content">
+            <div class="header">
+                <div class="header-title">
+                    <h1>Properties Management</h1>
+                    <p>View and manage all properties in the system</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="loadProperties()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="properties-search" placeholder="Search properties...">
+                    </div>
+                    <select class="filter-select" id="properties-filter">
+                        <option value="all">All Properties</option>
+                        <option value="active">Active</option>
+                        <option value="sold">Sold</option>
+                        <option value="rented">Rented</option>
+                    </select>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Property ID</th>
+                                <th>Property Details</th>
+                                <th>Owner</th>
+                                <th>Location</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Posted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="properties-body">
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 60px;">
+                                    <div class="loading"></div> Loading properties...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modals -->
+    
+    <!-- Image View Modal -->
+    <div id="image-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-images"></i> User Verification Documents
+                </h2>
+            </div>
+            <div class="modal-body">
+                <div id="image-modal-user-info" class="alert alert-info">
+                    <i class="fas fa-user"></i>
+                    <div>
+                        <strong id="modal-user-name"></strong><br>
+                        <span id="modal-user-email"></span> | <span id="modal-user-phone"></span>
+                    </div>
+                </div>
+                
+                <div id="image-modal-content" class="image-grid">
+                    <!-- Images will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-light" onclick="closeImageModal()">Close</button>
+                <button class="btn btn-danger" onclick="rejectFromModal()">
+                    <i class="fas fa-times"></i> Reject User
+                </button>
+                <button class="btn btn-success" onclick="approveFromModal()">
+                    <i class="fas fa-check"></i> Approve User
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recharge Modal -->
+    <div id="recharge-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-wallet"></i> Recharge User Balance
+                </h2>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Email Notification:</strong> User will receive an email notification with the recharge details.
+                    </div>
+                </div>
+                
+                <div style="margin: 25px 0;">
+                    <p style="font-size: 16px; margin-bottom: 15px; color: var(--gray);">
+                        User: <strong id="recharge-user-name" style="color: var(--dark);"></strong>
+                    </p>
+                    <p style="font-size: 16px; color: var(--gray);">
+                        Current Balance: <strong id="current-balance" style="color: var(--dark);">$0.00</strong>
+                    </p>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--dark);">
+                        Recharge Amount ($)
+                    </label>
+                    <input type="number" id="recharge-amount" class="search-input" placeholder="Enter amount" step="0.01" min="0" style="font-size: 18px; padding: 15px;">
+                    <div style="font-size: 13px; color: var(--gray); margin-top: 10px;">
+                        Minimum amount: $1.00
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-light" onclick="closeRechargeModal()">Cancel</button>
+                <button class="btn btn-success" onclick="confirmRecharge()" id="recharge-confirm-btn">
+                    <i class="fas fa-check"></i> Confirm Recharge
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" style="color: var(--danger);">
+                    <i class="fas fa-exclamation-triangle"></i> Confirm User Deletion
+                </h2>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <div>
+                        <strong>Warning:</strong> This action cannot be undone! All user data will be permanently deleted.
+                    </div>
+                </div>
+                
+                <p style="font-size: 18px; text-align: center; margin: 30px 0; padding: 20px; background: var(--light); border-radius: var(--border-radius);">
+                    Are you sure you want to delete user:<br>
+                    <strong id="delete-user-name" style="color: var(--danger); font-size: 20px;"></strong>
+                </p>
+                
+                <div style="background: rgba(255, 0, 110, 0.05); padding: 20px; border-radius: var(--border-radius); border-left: 4px solid var(--danger);">
+                    <h3 style="color: var(--danger); margin-bottom: 15px; font-size: 16px;">
+                        <i class="fas fa-trash-alt"></i> This will permanently delete:
+                    </h3>
+                    <ul style="color: var(--gray-dark); padding-left: 20px; line-height: 1.8;">
+                        <li>User account and profile</li>
+                        <li>All uploaded documents and photos</li>
+                        <li>User's properties and listings</li>
+                        <li>Purchase/rental request history</li>
+                        <li>Account balance and transaction history</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group" style="margin-top: 30px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--dark);">
+                        Type <strong style="color: var(--danger);">"DELETE"</strong> to confirm:
+                    </label>
+                    <input type="text" id="delete-confirm-input" class="search-input" placeholder="Type DELETE to confirm" style="border-color: var(--danger);">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-light" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDeleteUser()" id="delete-confirm-btn" disabled>
+                    <i class="fas fa-trash-alt"></i> Delete User Permanently
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Request Action Modal -->
+    <div id="request-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-handshake"></i> Process Request
+                </h2>
+            </div>
+            <div class="modal-body" id="request-modal-body">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-light" onclick="closeRequestModal()">Close</button>
+                <button class="btn btn-danger" onclick="rejectRequest()">
+                    <i class="fas fa-times"></i> Reject Request
+                </button>
+                <button class="btn btn-success" onclick="approveRequest()">
+                    <i class="fas fa-check"></i> Approve Request
+                </button>
+            </div>
+        </div>
+    </div>
+
+   <script>
+     // const API_BASE = 'http://localhost:3000';
+        const API_BASE = 'https://4ldsp24l-3000.euw.devtunnels.ms';
+    
+    // Check authentication
+    const token = localStorage.getItem('token');
+    const userData = JSON.parse(localStorage.getItem('user') || '{}');
+    
+    if (!token || !userData.id || userData.role !== 'admin') {
+        window.location.href = 'index.html';
+    }
+    
+    // Set admin name
+    document.getElementById('admin-name').textContent = userData.fullname || 'Administrator';
+    
+    // Global variables
+    let currentViewUserId = null;
+    let currentViewUserName = '';
+    let currentViewUserEmail = '';
+    let currentViewUserPhone = '';
+    let rechargeUserId = null;
+    let rechargeUserName = '';
+    let rechargeUserBalance = 0;
+    let deleteUserId = null;
+    let deleteUserName = '';
+    let currentRequestId = null;
+    let currentRequestType = '';
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        // Setup sidebar navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const tab = this.dataset.tab;
+                showTab(tab);
+                
+                // Update active state
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Close sidebar on mobile
+                if (window.innerWidth <= 768) {
+                    document.getElementById('sidebar').classList.remove('active');
+                }
+            });
+        });
+        
+        // Setup search functionality
+        setupSearch();
+        
+        // Load dashboard data
+        loadDashboardData();
+        
+        // Auto-refresh every 60 seconds
+        setInterval(loadDashboardData, 60000);
+    });
+    
+    // Sidebar toggle for mobile
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+        document.getElementById('sidebar').classList.toggle('active');
+    });
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+        const sidebar = document.getElementById('sidebar');
+        const toggle = document.getElementById('sidebarToggle');
+        
+        if (window.innerWidth <= 768 && 
+            sidebar.classList.contains('active') && 
+            !sidebar.contains(event.target) && 
+            !toggle.contains(event.target)) {
+            sidebar.classList.remove('active');
+        }
+    });
+    
+    function showTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        // Show selected tab
+        document.getElementById(`${tabName}-tab`).classList.add('active');
+        
+        // Load data for the tab
+        switch(tabName) {
+            case 'dashboard':
+                loadDashboardData();
+                break;
+            case 'pending-users':
+                loadPendingUsers();
+                break;
+            case 'all-users':
+                loadAllUsers();
+                break;
+            case 'purchase-requests':
+                loadPurchaseRequests();
+                break;
+            case 'properties':
+                loadProperties();
+                break;
+        }
+    }
+    
+    function showAlert(message, type = 'info') {
+        const container = document.getElementById('alert-container');
+        const alert = document.createElement('div');
+        alert.className = `alert alert-${type}`;
+        alert.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            <div>${message}</div>
+            <button onclick="this.parentElement.remove()" style="margin-left: auto; background: none; border: none; color: inherit; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        
+        // Remove existing alerts
+        container.innerHTML = '';
+        container.appendChild(alert);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            if (alert.parentElement) {
+                alert.remove();
+            }
+        }, 5000);
+    }
+    
+    // ==================== DASHBOARD FUNCTIONS ====================
+    async function loadDashboardData() {
+        try {
+            // Load pending users count
+            const pendingResponse = await fetch(`${API_BASE}/api/admin/pending-users`, {
+                headers: { 'Authorization': token }
+            });
+            const pendingData = await pendingResponse.json();
+            const pendingCount = pendingData.users ? pendingData.users.length : 0;
+            
+            // Load all users count
+            const usersResponse = await fetch(`${API_BASE}/api/admin/all-users`, {
+                headers: { 'Authorization': token }
+            });
+            const usersData = await usersResponse.json();
+            const totalUsers = usersData.users ? usersData.users.length : 0;
+            
+            // Load purchase requests count
+            const requestsResponse = await fetch(`${API_BASE}/api/admin/purchase-requests`, {
+                headers: { 'Authorization': token }
+            });
+            const requestsData = await requestsResponse.json();
+            const pendingRequests = requestsData.requests ? 
+                requestsData.requests.filter(r => r.status === 'pending').length : 0;
+            
+            // Calculate total revenue (example: each property post = $5)
+            const revenue = totalUsers * 5; // This is just an example
+            
+            // Update stats
+            document.getElementById('stat-pending').textContent = pendingCount;
+            document.getElementById('stat-users').textContent = totalUsers;
+            document.getElementById('stat-requests').textContent = pendingRequests;
+            document.getElementById('stat-revenue').textContent = `$${revenue.toFixed(2)}`;
+            
+            // Update badges
+            document.getElementById('pending-count').textContent = pendingCount;
+            document.getElementById('requests-count').textContent = pendingRequests;
+            
+            // Load recent activity
+            await loadRecentActivity();
+            
+        } catch (error) {
+            console.error('Error loading dashboard data:', error);
+            showAlert('Error loading dashboard data', 'error');
+        }
+    }
+    
+    async function loadRecentActivity() {
+        try {
+            // Fetch recent data from multiple endpoints
+            const [pendingUsers, allUsers, requests] = await Promise.all([
+                fetch(`${API_BASE}/api/admin/pending-users`, {
+                    headers: { 'Authorization': token }
+                }).then(r => r.json()),
+                fetch(`${API_BASE}/api/admin/all-users`, {
+                    headers: { 'Authorization': token }
+                }).then(r => r.json()),
+                fetch(`${API_BASE}/api/admin/purchase-requests`, {
+                    headers: { 'Authorization': token }
+                }).then(r => r.json())
+            ]);
+            
+            const activities = [];
+            
+            // Add recent pending users
+            if (pendingUsers.users) {
+                pendingUsers.users.slice(0, 3).forEach(user => {
+                    activities.push({
+                        type: 'registration',
+                        user: user.fullname,
+                        action: 'Registered',
+                        date: new Date(user.created_at),
+                        status: 'pending'
+                    });
+                });
+            }
+            
+            // Add recent approved users (last 3)
+            if (allUsers.users) {
+                const recentApproved = allUsers.users
+                    .filter(u => u.status === 'approved')
+                    .slice(0, 2);
+                
+                recentApproved.forEach(user => {
+                    activities.push({
+                        type: 'approval',
+                        user: user.fullname,
+                        action: 'Account Approved',
+                        date: new Date(user.created_at),
+                        status: 'approved'
+                    });
+                });
+            }
+            
+            // Add recent purchase requests
+            if (requests.requests) {
+                requests.requests.slice(0, 2).forEach(request => {
+                    activities.push({
+                        type: 'request',
+                        user: request.buyer_name,
+                        action: `${request.action === 'buy' ? 'Purchase' : 'Rental'} Request`,
+                        date: new Date(request.created_at),
+                        status: request.status
+                    });
+                });
+            }
+            
+            // Sort by date (newest first) and take top 5
+            activities.sort((a, b) => b.date - a.date);
+            const recentActivities = activities.slice(0, 5);
+            
+            // Update table
+            const tbody = document.getElementById('recent-activity-body');
+            tbody.innerHTML = '';
+            
+            if (recentActivities.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 40px; color: var(--gray);">
+                            <i class="fas fa-inbox" style="font-size: 40px; margin-bottom: 15px; display: block; color: var(--gray-light);"></i>
+                            No recent activity
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            recentActivities.forEach(activity => {
+                const row = document.createElement('tr');
+                
+                const statusBadge = activity.status === 'approved' ? 
+                    '<span class="status-badge status-approved">Approved</span>' :
+                    activity.status === 'pending' ?
+                    '<span class="status-badge status-pending">Pending</span>' :
+                    '<span class="status-badge status-rejected">Rejected</span>';
+                
+                row.innerHTML = `
+                    <td>
+                        <div style="font-weight: 600;">${activity.user}</div>
+                        <div style="font-size: 12px; color: var(--gray);">${activity.type}</div>
+                    </td>
+                    <td>${activity.action}</td>
+                    <td>${activity.date.toLocaleDateString()} ${activity.date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</td>
+                    <td>${statusBadge}</td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+        } catch (error) {
+            console.error('Error loading recent activity:', error);
+            const tbody = document.getElementById('recent-activity-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 40px; color: var(--danger);">
+                        <i class="fas fa-exclamation-circle"></i> Error loading activity
+                    </td>
+                </tr>
+            `;
+        }
+    }
+    
+    // ==================== PENDING USERS FUNCTIONS ====================
+    async function loadPendingUsers() {
+        try {
+            const tbody = document.getElementById('pending-users-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px;">
+                        <div class="loading"></div> Loading pending users...
+                    </td>
+                </tr>
+            `;
+            
+            const response = await fetch(`${API_BASE}/api/admin/pending-users`, {
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            tbody.innerHTML = '';
+            
+            if (!data.users || data.users.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 60px; color: var(--gray);">
+                            <i class="fas fa-user-check" style="font-size: 48px; margin-bottom: 20px; display: block; color: var(--gray-light);"></i>
+                            <div style="font-size: 18px; font-weight: 500; margin-bottom: 10px;">No pending approvals</div>
+                            <div style="font-size: 14px;">All users have been processed</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            data.users.forEach(user => {
+                const row = document.createElement('tr');
+                
+                // Format date
+                const date = new Date(user.created_at);
+                const formattedDate = date.toLocaleDateString();
+                
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>
+                        <div style="font-weight: 600; margin-bottom: 5px;">${user.fullname}</div>
+                        <div style="font-size: 13px; color: var(--gray);">${user.email}</div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 5px;">${user.phone || 'N/A'}</div>
+                        <div style="font-size: 13px; color: var(--gray);">DOB: ${user.dob || 'N/A'}</div>
+                    </td>
+                    <td>
+                        <div>${formattedDate}</div>
+                        <div style="font-size: 12px; color: var(--gray);">
+                            ${formatTimeAgo(date)}
+                        </div>
+                    </td>
+                    <td>
+                        <button class="btn btn-info btn-sm" onclick="viewUserImages(${user.id}, '${user.fullname}', '${user.email}', '${user.phone || ''}')">
+                            <i class="fas fa-eye"></i> View Documents
+                        </button>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-success btn-sm" onclick="updateStatus(${user.id}, 'approved', '${user.fullname.replace(/'/g, "\\'")}')">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="updateStatus(${user.id}, 'rejected', '${user.fullname.replace(/'/g, "\\'")}')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Update pending count
+            document.getElementById('stat-pending').textContent = data.users.length;
+            document.getElementById('pending-count').textContent = data.users.length;
+            
+        } catch (error) {
+            console.error('Error loading pending users:', error);
+            showAlert('Error loading pending users', 'error');
+            
+            const tbody = document.getElementById('pending-users-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px; color: var(--danger);">
+                        <i class="fas fa-exclamation-circle"></i> Failed to load pending users
+                    </td>
+                </tr>
+            `;
+        }
+    }
+    
+    // ==================== ALL USERS FUNCTIONS ====================
+    async function loadAllUsers() {
+        try {
+            const tbody = document.getElementById('all-users-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px;">
+                        <div class="loading"></div> Loading users...
+                    </td>
+                </tr>
+            `;
+            
+            const response = await fetch(`${API_BASE}/api/admin/all-users`, {
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            tbody.innerHTML = '';
+            
+            if (!data.users || data.users.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 60px; color: var(--gray);">
+                            <i class="fas fa-users" style="font-size: 48px; margin-bottom: 20px; display: block; color: var(--gray-light);"></i>
+                            <div style="font-size: 18px; font-weight: 500; margin-bottom: 10px;">No users found</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            data.users.forEach(user => {
+                const row = document.createElement('tr');
+                
+                // Status badge
+                const statusClass = user.status === 'approved' ? 'status-approved' : 
+                                  user.status === 'pending' ? 'status-pending' : 'status-rejected';
+                const statusText = user.status.charAt(0).toUpperCase() + user.status.slice(1);
+                
+                // Format date
+                const date = new Date(user.created_at);
+                const formattedDate = date.toLocaleDateString();
+                
+                // Check if this is the current admin
+                const isCurrentUser = user.id == userData.id;
+                
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>
+                        <div style="font-weight: 600; margin-bottom: 5px;">${user.fullname}</div>
+                        <div style="font-size: 13px; color: var(--gray);">${user.email}</div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 3px;">${user.phone || 'N/A'}</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: var(--success);">$${parseFloat(user.balance).toFixed(2)}</div>
+                    </td>
+                    <td>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </td>
+                    <td>
+                        <div>${formattedDate}</div>
+                        <div style="font-size: 12px; color: var(--gray);">
+                            ${formatTimeAgo(date)}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="openRechargeModal(${user.id}, '${user.fullname.replace(/'/g, "\\'")}', ${user.balance})" ${isCurrentUser ? 'disabled' : ''}>
+                                <i class="fas fa-plus-circle"></i> Recharge
+                            </button>
+                            ${isCurrentUser ? `
+                                <button class="btn btn-light btn-sm" disabled>
+                                    <i class="fas fa-user"></i> Current
+                                </button>
+                            ` : `
+                                <button class="btn btn-danger btn-sm" onclick="openDeleteModal(${user.id}, '${user.fullname.replace(/'/g, "\\'")}')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            `}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Update stats
+            document.getElementById('stat-users').textContent = data.users.length;
+            
+        } catch (error) {
+            console.error('Error loading all users:', error);
+            showAlert('Error loading users', 'error');
+            
+            const tbody = document.getElementById('all-users-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px; color: var(--danger);">
+                        <i class="fas fa-exclamation-circle"></i> Failed to load users
+                    </td>
+                </tr>
+            `;
+        }
+    }
+    
+    // ==================== PURCHASE REQUESTS FUNCTIONS ====================
+    async function loadPurchaseRequests() {
+        try {
+            const tbody = document.getElementById('purchase-requests-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" style="text-align: center; padding: 40px;">
+                        <div class="loading"></div> Loading purchase requests...
+                    </td>
+                </tr>
+            `;
+            
+            const response = await fetch(`${API_BASE}/api/admin/purchase-requests`, {
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            tbody.innerHTML = '';
+            
+            if (!data.requests || data.requests.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 60px; color: var(--gray);">
+                            <i class="fas fa-handshake" style="font-size: 48px; margin-bottom: 20px; display: block; color: var(--gray-light);"></i>
+                            <div style="font-size: 18px; font-weight: 500; margin-bottom: 10px;">No purchase requests</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let pendingCount = 0;
+            
+            data.requests.forEach(request => {
+                if (request.status === 'pending') pendingCount++;
+                
+                const row = document.createElement('tr');
+                
+                // Status badge
+                let statusBadge = '';
+                if (request.status === 'pending') {
+                    statusBadge = '<span class="status-badge status-pending">Pending</span>';
+                } else if (request.status === 'approved') {
+                    statusBadge = '<span class="status-badge status-approved">Approved</span>';
+                } else {
+                    statusBadge = '<span class="status-badge status-rejected">Rejected</span>';
+                }
+                
+                // Format date
+                const date = new Date(request.created_at);
+                const formattedDate = date.toLocaleDateString();
+                
+                // Action buttons
+                let actionButtons = '';
+                if (request.status === 'pending') {
+                    actionButtons = `
+                        <div class="action-buttons">
+                            <button class="btn btn-success btn-sm" onclick="processRequest(${request.id}, 'approved')">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="processRequest(${request.id}, 'rejected')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                            <button class="btn btn-info btn-sm" onclick="viewRequestDetails(${request.id})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    actionButtons = `
+                        <button class="btn btn-light btn-sm" onclick="viewRequestDetails(${request.id})">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                    `;
+                }
+                
+                row.innerHTML = `
+                    <td>#${request.id}</td>
+                    <td>
+                        <div style="font-weight: 600; margin-bottom: 5px;">${request.block}</div>
+                        <div style="font-size: 13px; color: var(--gray);">
+                            ${request.type} • ${request.measures || 'N/A'}
+                        </div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 600; margin-bottom: 3px;">${request.buyer_name}</div>
+                        <div style="font-size: 12px; color: var(--gray);">${request.buyer_email}</div>
+                        <div style="font-size: 12px; color: var(--gray);">${request.buyer_phone || 'N/A'}</div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 3px;">${request.seller_name || 'N/A'}</div>
+                        <div style="font-size: 12px; color: var(--gray);">${request.seller_email || ''}</div>
+                    </td>
+                    <td>
+                        <span style="background: ${request.action === 'buy' ? 'var(--danger)' : 'var(--warning)'}; 
+                              color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                            ${request.action === 'buy' ? 'BUY' : 'RENT'}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: var(--success);">$${parseFloat(request.price).toFixed(2)}</div>
+                    </td>
+                    <td>
+                        <div>${formattedDate}</div>
+                        <div style="font-size: 12px; color: var(--gray);">
+                            ${formatTimeAgo(date)}
+                        </div>
+                    </td>
+                    <td>${statusBadge}</td>
+                    <td>${actionButtons}</td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Update stats
+            document.getElementById('stat-requests').textContent = pendingCount;
+            document.getElementById('requests-count').textContent = pendingCount;
+            
+        } catch (error) {
+            console.error('Error loading purchase requests:', error);
+            showAlert('Error loading purchase requests', 'error');
+            
+            const tbody = document.getElementById('purchase-requests-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" style="text-align: center; padding: 40px; color: var(--danger);">
+                        <i class="fas fa-exclamation-circle"></i> Failed to load purchase requests
+                    </td>
+                </tr>
+            `;
+        }
+    }
+    
+    // ==================== PROPERTIES FUNCTIONS ====================
+    async function loadProperties() {
+        try {
+            const tbody = document.getElementById('properties-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 40px;">
+                        <div class="loading"></div> Loading properties...
+                    </td>
+                </tr>
+            `;
+            
+            // Note: You might need to create a new API endpoint for admin to view all properties
+            // For now, I'll use the existing all-properties endpoint
+            const response = await fetch(`${API_BASE}/api/all-properties`, {
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            tbody.innerHTML = '';
+            
+            if (!data.properties || data.properties.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 60px; color: var(--gray);">
+                            <i class="fas fa-home" style="font-size: 48px; margin-bottom: 20px; display: block; color: var(--gray-light);"></i>
+                            <div style="font-size: 18px; font-weight: 500; margin-bottom: 10px;">No properties found</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            data.properties.forEach(property => {
+                const row = document.createElement('tr');
+                
+                // Status badge
+                let statusBadge = '';
+                let statusClass = '';
+                if (property.status === 'active') {
+                    statusBadge = 'Active';
+                    statusClass = 'status-approved';
+                } else if (property.status === 'sold') {
+                    statusBadge = 'Sold';
+                    statusClass = 'status-rejected';
+                } else if (property.status === 'rented') {
+                    statusBadge = 'Rented';
+                    statusClass = 'status-info';
+                } else {
+                    statusBadge = property.status || 'Unknown';
+                    statusClass = 'status-pending';
+                }
+                
+                // Format date
+                const date = new Date(property.created_at);
+                const formattedDate = date.toLocaleDateString();
+                
+                row.innerHTML = `
+                    <td>#${property.id}</td>
+                    <td>
+                        <div style="font-weight: 600; margin-bottom: 5px;">${property.block} - ${property.type}</div>
+                        <div style="font-size: 13px; color: var(--gray);">
+                            ${property.bedrooms} BR • ${property.bathrooms} BA • ${property.kitchens} Kitchen
+                        </div>
+                        <div style="font-size: 12px; color: var(--gray); margin-top: 3px;">
+                            ${property.description ? property.description.substring(0, 50) + '...' : 'No description'}
+                        </div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 3px;">${property.user_name || 'Unknown'}</div>
+                        <div style="font-size: 12px; color: var(--gray);">${property.user_email || ''}</div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 3px;">Coordinates: ${property.x_coordinate}, ${property.y_coordinate}</div>
+                        <div style="font-size: 12px; color: var(--gray);">${property.measures || 'N/A'}</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: var(--success);">$${parseFloat(property.price).toFixed(2)}</div>
+                    </td>
+                    <td>
+                        <span class="status-badge ${statusClass}">${statusBadge}</span>
+                    </td>
+                    <td>
+                        <div>${formattedDate}</div>
+                        <div style="font-size: 12px; color: var(--gray);">
+                            ${formatTimeAgo(date)}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-info btn-sm" onclick="viewPropertyDetails(${property.id})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteProperty(${property.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+        } catch (error) {
+            console.error('Error loading properties:', error);
+            showAlert('Error loading properties', 'error');
+            
+            const tbody = document.getElementById('properties-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 40px; color: var(--danger);">
+                        <i class="fas fa-exclamation-circle"></i> Failed to load properties
+                    </td>
+                </tr>
+            `;
+        }
+    }
+    
+    // ==================== SEARCH AND FILTER FUNCTIONS ====================
+    function setupSearch() {
+        // Pending users search
+        const pendingSearch = document.getElementById('pending-search');
+        if (pendingSearch) {
+            pendingSearch.addEventListener('input', debounce(function() {
+                filterTable('pending-users-body', this.value.toLowerCase(), [1, 2]); // Search in name and email columns
+            }, 300));
+        }
+        
+        // All users search
+        const usersSearch = document.getElementById('users-search');
+        if (usersSearch) {
+            usersSearch.addEventListener('input', debounce(function() {
+                filterTable('all-users-body', this.value.toLowerCase(), [1, 2]); // Search in name and email columns
+            }, 300));
+        }
+        
+        // Purchase requests search
+        const requestsSearch = document.getElementById('requests-search');
+        if (requestsSearch) {
+            requestsSearch.addEventListener('input', debounce(function() {
+                filterTable('purchase-requests-body', this.value.toLowerCase(), [1, 2, 3]); // Search in property, buyer, seller columns
+            }, 300));
+        }
+        
+        // Properties search
+        const propertiesSearch = document.getElementById('properties-search');
+        if (propertiesSearch) {
+            propertiesSearch.addEventListener('input', debounce(function() {
+                filterTable('properties-body', this.value.toLowerCase(), [1, 2]); // Search in property details and owner columns
+            }, 300));
+        }
+        
+        // Filter functionality
+        setupFilters();
+    }
+    
+    function setupFilters() {
+        // Users filter
+        const usersFilter = document.getElementById('users-filter');
+        if (usersFilter) {
+            usersFilter.addEventListener('change', function() {
+                filterTableByStatus('all-users-body', this.value, 4); // Status is in column 4
+            });
+        }
+        
+        // Requests filter
+        const requestsFilter = document.getElementById('requests-filter');
+        if (requestsFilter) {
+            requestsFilter.addEventListener('change', function() {
+                filterTableByStatus('purchase-requests-body', this.value, 7); // Status is in column 7
+            });
+        }
+        
+        // Properties filter
+        const propertiesFilter = document.getElementById('properties-filter');
+        if (propertiesFilter) {
+            propertiesFilter.addEventListener('change', function() {
+                filterTableByStatus('properties-body', this.value, 5); // Status is in column 5
+            });
+        }
+    }
+    
+    function filterTable(tableId, searchTerm, searchColumns) {
+        const tbody = document.getElementById(tableId);
+        const rows = tbody.querySelectorAll('tr');
+        
+        rows.forEach(row => {
+            if (row.cells.length === 0) return; // Skip empty rows
+            
+            let found = false;
+            searchColumns.forEach(colIndex => {
+                if (colIndex < row.cells.length) {
+                    const cellText = row.cells[colIndex].textContent.toLowerCase();
+                    if (cellText.includes(searchTerm)) {
+                        found = true;
+                    }
+                }
+            });
+            
+            row.style.display = found ? '' : 'none';
+        });
+    }
+    
+    function filterTableByStatus(tableId, status, statusColumn) {
+        const tbody = document.getElementById(tableId);
+        const rows = tbody.querySelectorAll('tr');
+        
+        rows.forEach(row => {
+            if (row.cells.length === 0 || status === 'all') {
+                row.style.display = '';
+                return;
+            }
+            
+            if (statusColumn < row.cells.length) {
+                const statusCell = row.cells[statusColumn];
+                const statusText = statusCell.textContent.toLowerCase();
+                
+                if (status === 'approved' && statusText.includes('approved')) {
+                    row.style.display = '';
+                } else if (status === 'pending' && statusText.includes('pending')) {
+                    row.style.display = '';
+                } else if (status === 'rejected' && statusText.includes('rejected')) {
+                    row.style.display = '';
+                } else if (status === 'active' && statusText.includes('active')) {
+                    row.style.display = '';
+                } else if (status === 'sold' && statusText.includes('sold')) {
+                    row.style.display = '';
+                } else if (status === 'rented' && statusText.includes('rented')) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+    
+    // ==================== USER MANAGEMENT FUNCTIONS ====================
+    async function viewUserImages(userId, userName, userEmail, userPhone) {
+        try {
+            // Show loading state
+            const modalContent = document.getElementById('image-modal-content');
+            modalContent.innerHTML = `
+                <div style="text-align: center; padding: 60px;">
+                    <div class="loading" style="margin: 0 auto 20px;"></div>
+                    <div style="color: var(--gray);">Loading verification documents...</div>
+                </div>
+            `;
+            
+            // Update modal info
+            document.getElementById('modal-user-name').textContent = userName;
+            document.getElementById('modal-user-email').textContent = userEmail;
+            document.getElementById('modal-user-phone').textContent = userPhone || 'No phone provided';
+            
+            // Store user info
+            currentViewUserId = userId;
+            currentViewUserName = userName;
+            currentViewUserEmail = userEmail;
+            currentViewUserPhone = userPhone;
+            
+            // Fetch user images
+            const response = await fetch(`${API_BASE}/api/admin/user-images/${userId}`, {
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // Clear and populate image content
+                modalContent.innerHTML = '';
+                
+                const images = data.images;
+                let hasImages = false;
+                
+                // Add personal photo
+                if (images.photo) {
+                    hasImages = true;
+                    modalContent.innerHTML += `
+                        <div class="image-card">
+                            <div class="image-header">
+                                <div class="image-title">Personal Photo</div>
+                                <div class="image-subtitle">Profile picture for verification</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="${images.photo}" alt="Personal Photo" 
+                                     onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Photo+Not+Available'">
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Add ID Front
+                if (images.id_front) {
+                    hasImages = true;
+                    modalContent.innerHTML += `
+                        <div class="image-card">
+                            <div class="image-header">
+                                <div class="image-title">ID Card - Front Side</div>
+                                <div class="image-subtitle">Government issued ID front</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="${images.id_front}" alt="ID Front"
+                                     onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=ID+Front+Not+Available'">
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Add ID Back
+                if (images.id_back) {
+                    hasImages = true;
+                    modalContent.innerHTML += `
+                        <div class="image-card">
+                            <div class="image-header">
+                                <div class="image-title">ID Card - Back Side</div>
+                                <div class="image-subtitle">Government issued ID back</div>
+                            </div>
+                            <div class="image-container">
+                                <img src="${images.id_back}" alt="ID Back"
+                                     onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=ID+Back+Not+Available'">
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                if (!hasImages) {
+                    modalContent.innerHTML = `
+                        <div style="text-align: center; padding: 60px; color: var(--gray);">
+                            <i class="fas fa-image" style="font-size: 48px; margin-bottom: 20px; display: block; color: var(--gray-light);"></i>
+                            <div style="font-size: 18px; font-weight: 500; margin-bottom: 10px;">No verification documents found</div>
+                            <div>User hasn't uploaded any verification documents.</div>
+                        </div>
+                    `;
+                }
+                
+            } else {
+                modalContent.innerHTML = `
+                    <div style="text-align: center; padding: 60px; color: var(--danger);">
+                        <i class="fas fa-exclamation-circle" style="font-size: 48px; margin-bottom: 20px; display: block;"></i>
+                        <div style="font-size: 18px; font-weight: 500; margin-bottom: 10px;">Failed to load images</div>
+                        <div>${data.error || 'Unknown error occurred'}</div>
+                    </div>
+                `;
+            }
+            
+            // Show modal
+            document.getElementById('image-modal').style.display = 'flex';
+            
+        } catch (error) {
+            console.error('Error loading user images:', error);
+            showAlert('Error loading user images: ' + error.message, 'error');
+        }
+    }
+    
+    function closeImageModal() {
+        document.getElementById('image-modal').style.display = 'none';
+        currentViewUserId = null;
+        currentViewUserName = '';
+        currentViewUserEmail = '';
+        currentViewUserPhone = '';
+    }
+    
+    function approveFromModal() {
+        if (currentViewUserId) {
+            updateStatus(currentViewUserId, 'approved', currentViewUserName);
+            closeImageModal();
+        }
+    }
+    
+    function rejectFromModal() {
+        if (currentViewUserId) {
+            updateStatus(currentViewUserId, 'rejected', currentViewUserName);
+            closeImageModal();
+        }
+    }
+    
+    async function updateStatus(userId, status, userName = '') {
+        const action = status === 'approved' ? 'approve' : 'reject';
+        const userNameDisplay = userName || 'this user';
+        
+        const confirmMessage = status === 'approved' 
+            ? `Approve ${userNameDisplay}?\n\n✅ User will receive an approval email\n✅ Account will be activated immediately`
+            : `Reject and DELETE ${userNameDisplay}?\n\n⚠️ This action cannot be undone!\n❌ User will receive a rejection email\n🗑️ All user data will be permanently deleted`;
+        
+        if (!confirm(confirmMessage)) return;
+        
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/update-status`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': token,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ userId, status })
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                showAlert(data.message, 'success');
+                
+                // Refresh all relevant tabs
+                loadDashboardData();
+                loadPendingUsers();
+                loadAllUsers();
+                
+            } else {
+                showAlert(data.error, 'error');
+            }
+        } catch (error) {
+            console.error('Error updating status:', error);
+            showAlert('Error updating user status: ' + error.message, 'error');
+        }
+    }
+    
+    function openRechargeModal(userId, userName, currentBalance) {
+        rechargeUserId = userId;
+        rechargeUserName = userName;
+        rechargeUserBalance = parseFloat(currentBalance);
+        
+        document.getElementById('recharge-user-name').textContent = userName;
+        document.getElementById('current-balance').textContent = `$${rechargeUserBalance.toFixed(2)}`;
+        
+        document.getElementById('recharge-amount').value = '';
+        document.getElementById('recharge-modal').style.display = 'flex';
+        
+        // Focus on amount input
+        setTimeout(() => {
+            document.getElementById('recharge-amount').focus();
+        }, 100);
+    }
+    
+    function closeRechargeModal() {
+        document.getElementById('recharge-modal').style.display = 'none';
+        rechargeUserId = null;
+        rechargeUserName = '';
+        rechargeUserBalance = 0;
+    }
+    
+    async function confirmRecharge() {
+        const amountInput = document.getElementById('recharge-amount');
+        const amount = parseFloat(amountInput.value);
+        
+        if (!amount || isNaN(amount) || amount <= 0) {
+            showAlert('Please enter a valid amount greater than 0', 'error');
+            amountInput.focus();
+            return;
+        }
+        
+        if (amount < 1) {
+            showAlert('Minimum recharge amount is $1.00', 'error');
+            amountInput.focus();
+            return;
+        }
+        
+        const confirmBtn = document.getElementById('recharge-confirm-btn');
+        const originalText = confirmBtn.innerHTML;
+        confirmBtn.innerHTML = '<span class="loading"></span> Processing...';
+        confirmBtn.disabled = true;
+        
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/recharge`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': token,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ 
+                    userId: rechargeUserId, 
+                    amount: amount.toFixed(2)
+                })
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                showAlert(`Successfully recharged $${amount.toFixed(2)} to ${rechargeUserName}`, 'success');
+                closeRechargeModal();
+                loadAllUsers();
+                loadDashboardData();
+            } else {
+                showAlert(data.error, 'error');
+            }
+        } catch (error) {
+            console.error('Error recharging:', error);
+            showAlert('Error recharging balance: ' + error.message, 'error');
+        } finally {
+            confirmBtn.innerHTML = originalText;
+            confirmBtn.disabled = false;
+        }
+    }
+    
+    function openDeleteModal(userId, userName) {
+        deleteUserId = userId;
+        deleteUserName = userName;
+        
+        document.getElementById('delete-user-name').textContent = userName;
+        document.getElementById('delete-confirm-input').value = '';
+        document.getElementById('delete-confirm-btn').disabled = true;
+        
+        document.getElementById('delete-modal').style.display = 'flex';
+        
+        // Focus on confirmation input
+        setTimeout(() => {
+            document.getElementById('delete-confirm-input').focus();
+        }, 100);
+    }
+    
+    function closeDeleteModal() {
+        document.getElementById('delete-modal').style.display = 'none';
+        deleteUserId = null;
+        deleteUserName = '';
+    }
+    
+    // Enable delete button only when "DELETE" is typed
+    document.getElementById('delete-confirm-input')?.addEventListener('input', function(e) {
+        const deleteBtn = document.getElementById('delete-confirm-btn');
+        deleteBtn.disabled = e.target.value.toUpperCase() !== 'DELETE';
+    });
+    
+    // Allow Enter key to submit delete confirmation
+    document.getElementById('delete-confirm-input')?.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const deleteBtn = document.getElementById('delete-confirm-btn');
+            if (!deleteBtn.disabled) {
+                confirmDeleteUser();
+            }
+        }
+    });
+    
+    async function confirmDeleteUser() {
+        if (!deleteUserId) return;
+        
+        const confirmBtn = document.getElementById('delete-confirm-btn');
+        const originalText = confirmBtn.innerHTML;
+        confirmBtn.innerHTML = '<span class="loading"></span> Deleting...';
+        confirmBtn.disabled = true;
+        
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/users/${deleteUserId}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                showAlert(`Successfully deleted user: ${deleteUserName}`, 'success');
+                closeDeleteModal();
+                loadAllUsers();
+                loadDashboardData();
+            } else {
+                showAlert(data.error, 'error');
+            }
+        } catch (error) {
+            console.error('Error deleting user:', error);
+            showAlert('Error deleting user: ' + error.message, 'error');
+        } finally {
+            confirmBtn.innerHTML = originalText;
+            confirmBtn.disabled = false;
+        }
+    }
+    
+    // ==================== PURCHASE REQUEST FUNCTIONS ====================
+    async function viewRequestDetails(requestId) {
+        try {
+            // For now, just process the request directly
+            // You could implement a more detailed view modal here
+            currentRequestId = requestId;
+            
+            // Fetch request details for the modal
+            const response = await fetch(`${API_BASE}/api/admin/purchase-requests`, {
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            const request = data.requests.find(r => r.id == requestId);
+            
+            if (!request) {
+                showAlert('Request not found', 'error');
+                return;
+            }
+            
+            // Populate modal
+            const modalBody = document.getElementById('request-modal-body');
+            modalBody.innerHTML = `
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: var(--dark); margin-bottom: 15px; font-size: 18px;">
+                        <i class="fas fa-info-circle"></i> Request Details
+                    </h3>
+                    <div style="background: var(--light); padding: 20px; border-radius: var(--border-radius);">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div>
+                                <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">Request ID</div>
+                                <div style="font-weight: 600;">#${request.id}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">Type</div>
+                                <div>
+                                    <span style="background: ${request.action === 'buy' ? 'var(--danger)' : 'var(--warning)'}; 
+                                          color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                        ${request.action === 'buy' ? 'PURCHASE' : 'RENTAL'}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 20px 0; padding: 20px; background: white; border-radius: var(--border-radius); border: 1px solid var(--gray-light);">
+                            <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 16px;">Property Information</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div>
+                                    <div style="font-size: 12px; color: var(--gray);">Block</div>
+                                    <div style="font-weight: 600;">${request.block}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 12px; color: var(--gray);">Type</div>
+                                    <div>${request.type}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 12px; color: var(--gray);">Measures</div>
+                                    <div>${request.measures || 'N/A'}</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 12px; color: var(--gray);">Price</div>
+                                    <div style="font-weight: 700; color: var(--success);">$${parseFloat(request.price).toFixed(2)}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div style="background: rgba(58, 134, 255, 0.05); padding: 15px; border-radius: var(--border-radius);">
+                                <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 14px;">
+                                    <i class="fas fa-user"></i> Buyer Details
+                                </h4>
+                                <div style="font-weight: 600; margin-bottom: 5px;">${request.buyer_name}</div>
+                                <div style="font-size: 13px; color: var(--gray);">${request.buyer_email}</div>
+                                <div style="font-size: 13px; color: var(--gray);">${request.buyer_phone || 'N/A'}</div>
+                            </div>
+                            
+                            <div style="background: rgba(131, 56, 236, 0.05); padding: 15px; border-radius: var(--border-radius);">
+                                <h4 style="color: var(--secondary); margin-bottom: 10px; font-size: 14px;">
+                                    <i class="fas fa-user-tie"></i> Seller Details
+                                </h4>
+                                <div style="font-weight: 600; margin-bottom: 5px;">${request.seller_name || 'N/A'}</div>
+                                <div style="font-size: 13px; color: var(--gray);">${request.seller_email || 'N/A'}</div>
+                            </div>
+                        </div>
+                        
+                        ${request.message ? `
+                            <div style="margin-top: 20px;">
+                                <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 14px;">
+                                    <i class="fas fa-comment"></i> Buyer Message
+                                </h4>
+                                <div style="background: white; padding: 15px; border-radius: var(--border-radius); border: 1px solid var(--gray-light); font-size: 14px; line-height: 1.6;">
+                                    ${request.message}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            currentRequestType = request.action;
+            document.getElementById('request-modal').style.display = 'flex';
+            
+        } catch (error) {
+            console.error('Error loading request details:', error);
+            showAlert('Error loading request details', 'error');
+        }
+    }
+    
+    function closeRequestModal() {
+        document.getElementById('request-modal').style.display = 'none';
+        currentRequestId = null;
+        currentRequestType = '';
+    }
+    
+    async function approveRequest() {
+        if (!currentRequestId) return;
+        
+        await processRequest(currentRequestId, 'approved');
+        closeRequestModal();
+    }
+    
+    async function rejectRequest() {
+        if (!currentRequestId) return;
+        
+        await processRequest(currentRequestId, 'rejected');
+        closeRequestModal();
+    }
+    
+    async function processRequest(requestId, status) {
+        const action = status === 'approved' ? 'approve' : 'reject';
+        const propertyStatus = currentRequestType === 'buy' ? 'sold' : 'rented';
+        
+        const confirmMessage = status === 'approved' 
+            ? `Approve this ${currentRequestType} request?\n\n✅ Property will be marked as ${propertyStatus}\n✅ Buyer will be notified`
+            : `Reject this ${currentRequestType} request?\n\n❌ Request will be rejected\n❌ Property will remain available`;
+        
+        if (!confirm(confirmMessage)) return;
+        
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/purchase-requests/${requestId}/update`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': token,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status })
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                showAlert(data.message, 'success');
+                loadPurchaseRequests();
+                loadDashboardData();
+                loadProperties();
+            } else {
+                showAlert(data.error, 'error');
+            }
+        } catch (error) {
+            console.error('Error processing request:', error);
+            showAlert('Error processing request: ' + error.message, 'error');
+        }
+    }
+    
+    // ==================== PROPERTY FUNCTIONS ====================
+    async function viewPropertyDetails(propertyId) {
+        try {
+            const response = await fetch(`${API_BASE}/api/properties/${propertyId}`, {
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                const property = data.property;
+                
+                // Create a detailed modal or alert with property info
+                const details = `
+                    Property Details:
+                    
+                    ID: #${property.id}
+                    Block: ${property.block}
+                    Type: ${property.type}
+                    Price: $${parseFloat(property.price).toFixed(2)}
+                    
+                    Coordinates: ${property.x_coordinate}, ${property.y_coordinate}
+                    Measures: ${property.measures || 'N/A'}
+                    
+                    Bedrooms: ${property.bedrooms}
+                    Bathrooms: ${property.bathrooms}
+                    Kitchens: ${property.kitchens}
+                    
+                    Status: ${property.status}
+                    Owner: ${property.user_name} (${property.user_email})
+                    
+                    ${property.description ? `Description: ${property.description}` : ''}
+                `;
+                
+                alert(details);
+            } else {
+                showAlert('Property not found', 'error');
+            }
+        } catch (error) {
+            console.error('Error viewing property:', error);
+            showAlert('Error loading property details', 'error');
+        }
+    }
+    
+    async function deleteProperty(propertyId) {
+        if (!confirm('Are you sure you want to delete this property?\n\nThis action cannot be undone!')) {
+            return;
+        }
+        
+        try {
+            // Note: You need to create a DELETE endpoint for properties in your backend
+            // For now, this is a placeholder
+            showAlert('Property deletion feature coming soon', 'info');
+            
+            // Example implementation:
+            /*
+            const response = await fetch(`${API_BASE}/api/properties/${propertyId}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': token }
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                showAlert('Property deleted successfully', 'success');
+                loadProperties();
+            } else {
+                showAlert(data.error, 'error');
+            }
+            */
+            
+        } catch (error) {
+            console.error('Error deleting property:', error);
+            showAlert('Error deleting property', 'error');
+        }
+    }
+    
+    // ==================== UTILITY FUNCTIONS ====================
+    function formatTimeAgo(date) {
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins}m ago`;
+        if (diffHours < 24) return `${diffHours}h ago`;
+        if (diffDays < 30) return `${diffDays}d ago`;
+        
+        return date.toLocaleDateString();
+    }
+    
+    async function refreshAllData() {
+        showAlert('Refreshing all data...', 'info');
+        
+        // Refresh all tabs
+        await loadDashboardData();
+        await loadPendingUsers();
+        await loadAllUsers();
+        await loadPurchaseRequests();
+        await loadProperties();
+        
+        showAlert('All data refreshed successfully', 'success');
+    }
+    
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+    }
+    
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-overlay')) {
+            event.target.style.display = 'none';
+            
+            // Reset modal states
+            if (event.target.id === 'image-modal') {
+                closeImageModal();
+            }
+            if (event.target.id === 'recharge-modal') {
+                closeRechargeModal();
+            }
+            if (event.target.id === 'delete-modal') {
+                closeDeleteModal();
+            }
+            if (event.target.id === 'request-modal') {
+                closeRequestModal();
+            }
+        }
+    };
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeImageModal();
+            closeRechargeModal();
+            closeDeleteModal();
+            closeRequestModal();
+        }
+    });
+</script>
+</body>
+</html>
